@@ -1,9 +1,6 @@
 name: Weekly retained artifact qualification
 
 on:
-  schedule:
-    - cron: '15 2 * * 6'
-      timezone: Europe/Paris
   workflow_dispatch:
   pull_request:
     paths:
