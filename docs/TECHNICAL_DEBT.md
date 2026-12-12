@@ -29,3 +29,20 @@ from which it should be scheduled.
   cross-validation (or, in Fast mode, its covariance screening criterion) inside
   the training data of the fit. They are diagnostics of the internal selection
   and must never be presented as outer out-of-fold or test scores.
+
+## TD-2026-12-02-01 — Qualify products against the published IO–DMD pair
+
+- **Schedule:** deferred until the maintainer resumes consumer adoption.
+- **Owner:** each product owns its projection and operation eligibility. The
+  ecosystem owns the dependency and artifact matrix. Formats, IO and DMD own
+  their scientific input and data contracts.
+- **Repayment:** update the matrix after owner publication and record the
+  actual artifacts used by each product. Test reuse of the same original
+  declaration with fresh file bindings. Mark inspection, diagnostics and
+  execution independently for each profile, with explicit version refusals.
+- **Consumer work:** Core's typed execution profiles, Web and shared UI builder
+  package adoption, SDK and Studio backend inspection, Preflight and Domains
+  assembled-v3 replay, and Quali/Datasets reference import and export checks.
+  Each consumer tracks its follow-up in its own repository. The owner package
+  release can report the supported IO–DMD profiles independently of these
+  downstream adoption dates.
