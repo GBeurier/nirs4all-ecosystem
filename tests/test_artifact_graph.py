@@ -101,6 +101,50 @@ def test_sdk_wheel_change_uses_existing_native_sidecar_and_retests_papers_reader
     assert "studio.sidecar" in builds["studio.linux-installer"]["baseline_inputs"]
 
 
+@pytest.mark.parametrize(
+    ("changed", "consumer"),
+    [
+        ("formats.python-wheel", "sdk.python-wheel"),
+        ("methods.r-package", "r.source-package"),
+        ("dag.native-cli", "r.source-package"),
+        ("core.archive-cli", "core.matlab-octave"),
+        ("dag.native-cli", "core.matlab-octave"),
+        ("methods.matlab-octave", "core.matlab-octave"),
+    ],
+)
+def test_installed_dependencies_requalify_existing_clients(changed, consumer):
+    result = plan("--artifact", changed)
+    assert consumer not in index(result, "builds")
+    assert changed in index(result, "qualification")[consumer]["candidate_inputs"]
+
+
+def test_octave_source_archive_does_not_embed_native_io():
+    result = plan("--artifact", "io.core-crate")
+    assert "core.matlab-octave" not in index(result, "builds")
+    checks = index(result, "qualification")
+    assert "core.archive-cli" in checks["core.matlab-octave"]["candidate_inputs"]
+
+
+def test_installed_workflows_and_mixed_process_have_distinct_runtime_inputs():
+    installed = "core.installed-workflows-check"
+    mixed = "sdk.mixed-process-check"
+    shared = {"sdk.python-wheel", "r.source-package", "core.archive-cli", "dag.native-cli"}
+    for gate, expected in ((installed, shared | {"core.npm", "core.matlab-octave", "methods.matlab-octave"}),
+                           (mixed, shared)):
+        result = plan("--artifact", gate)
+        assert not result["builds"]
+        assert expected <= set(index(result, "qualification")[gate]["baseline_inputs"])
+
+    for changed in ("methods.r-package", "dag.native-cli", "core.archive-cli"):
+        result = plan("--artifact", changed)
+        for gate in (installed, mixed):
+            assert changed in index(result, "qualification")[gate]["candidate_inputs"]
+    for changed in ("methods.matlab-octave", "io.node-wasm"):
+        checks = index(plan("--artifact", changed), "qualification")
+        assert changed in checks[installed]["candidate_inputs"]
+        assert mixed not in checks
+
+
 def test_full_qualification_covers_every_declared_repository():
     result = plan("--full")
     graph = json.loads(GRAPH.read_text())

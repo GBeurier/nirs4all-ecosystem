@@ -30,7 +30,12 @@ Candidate builds wait for their candidate material inputs. Qualification separat
 | IO common Rust crate | Recompile IO bindings and the Core/Studio outputs which embed IO. Reassemble consumers taking those binaries. Requalify the retained SDK wheel and Papers' optional readers. Domains' IO loader requires admission because it pins Node WASM 0.2.14. |
 | Preflight engine crate | Rebuild the Preflight wheel and WASM and the Domains native and WASM outputs. Reassemble their affected sites. |
 | SDK wheel | Reassemble the Linux/Windows Studio installers and Docker image with the candidate wheel. Qualify the macOS registry-install profile and optional readers, including Papers. Reuse the existing Studio sidecar. |
+| Formats Python wheel | Retest the SDK wheel with the candidate decoder. |
+| Methods R package or DAG CLI | Requalify the R package, including its optional native archive profile, and the installed SDK checks. |
+| Core CLI or Methods Octave interface | Requalify the Octave source ZIP with the new runtime. The ZIP packages the Core fixture and client code. Upstream native kernels are supplied separately. |
 | Deposited Papers content | Reassemble the document site. Select `papers.document-site` for this change. Deposited source, data and reproductions retain their own provenance. |
+
+Two gates cover the multimodal clients. Select `core.installed-workflows-check` for the shared installed clients, including Node and Octave. Select `sdk.mixed-process-check` for Python and R execution through the native CLIs. Run the corresponding owner's checks with required profiles enabled. A plan records which inputs to test and supplies no evidence of execution.
 
 ## Rollout
 
