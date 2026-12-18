@@ -611,6 +611,12 @@ class Step:
     signals: list[str] = field(default_factory=list)
 
 
+def tier_gates(recipe: Recipe, tier: str) -> list[dict[str, Any]]:
+    """Return all required gates before applying local run filters."""
+    tiers = {"fast": {"fast"}, "full": {"fast", "full"}}[tier]
+    return [gate for gate in recipe.data.get("gates", []) if gate.get("tier", "fast") in tiers]
+
+
 class Cohort:
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
@@ -1121,14 +1127,12 @@ class Cohort:
         return None
 
     def gate_list(self) -> list[tuple[str, dict[str, Any]]]:
-        tiers = {"fast": {"fast"}, "full": {"fast", "full"}}[self.args.tier or self.manifest["tier"]]
+        tier = self.args.tier or self.manifest["tier"]
         gates = []
         for key in self.ordered(self.snapshots):
             if self.manifest["members"][key].published:
                 continue
-            for gate in self.recipes[key].data.get("gates", []):
-                if gate.get("tier", "fast") not in tiers:
-                    continue
+            for gate in tier_gates(self.recipes[key], tier):
                 if self.args.only and gate["id"] not in self.args.only:
                     continue
                 if self.args.skip and gate["id"] in self.args.skip:
@@ -1491,6 +1495,15 @@ def release_plan(args: argparse.Namespace) -> int:
                         f"{(report.get('first_failure') or {}).get('layer')}/{(report.get('first_failure') or {}).get('name')})")
     if report["tier"] not in ("fast", "full"):
         blockers.append("unknown tier")
+    else:
+        completed = {(step["layer"], step["name"]) for step in report.get("steps", [])
+                     if step["status"] in ("passed", "cached")}
+        for key, member in report["members"].items():
+            if member["published"]:
+                continue
+            for gate in tier_gates(recipes[key], report["tier"]):
+                if (key, gate["id"]) not in completed:
+                    blockers.append(f"{key}: no successful result for {gate['id']} in this report")
     if report["alignments"]:
         blockers.append("pins were aligned in the build root; commit the consumer pin updates listed under 'Consumer pin updates' and re-run the cohort")
     if report.get("python_requirement_mismatches"):

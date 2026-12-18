@@ -70,7 +70,7 @@
         "distributions": ["nirs4all-io"],
         "projects": [{"path": "bindings/python", "distribution": "nirs4all-io"}]
       },
-      "publishes": {"crates": ["nirs4all-io-core", "nirs4all-io", "nirs4all-io-dagml"], "pypi": ["nirs4all-io"], "npm": ["@nirs4all/io-wasm"]},
+      "publishes": {"crates": ["nirs4all-io-core", "nirs4all-io", "nirs4all-io-dagml", "nirs4all-io-capi", "nirs4all-io-cli"], "pypi": ["nirs4all-io"], "npm": ["@nirs4all/io-wasm"]},
       "release": {"tags": ["v{version}"]},
       "gates": [
         {"id": "io-cargo-test", "tier": "fast", "cmd": ["cargo", "test", "--workspace"]}
@@ -87,7 +87,7 @@
         "distributions": ["dag-ml"],
         "projects": [{"path": "crates/dag-ml-py", "distribution": "dag-ml"}]
       },
-      "publishes": {"crates": ["dag-ml-core", "dag-ml-results", "dag-ml-arrow", "dag-ml"], "pypi": ["dag-ml"], "npm": ["dag-ml-wasm"]},
+      "publishes": {"crates": ["dag-ml-core", "dag-ml-results", "dag-ml-arrow", "dag-ml", "dag-ml-capi", "dag-ml-wasm", "dag-ml-cli"], "pypi": ["dag-ml"], "npm": ["dag-ml-wasm"]},
       "release": {"tags": ["v{version}"]},
       "gates": [
         {"id": "dag-ml-cargo-test", "tier": "fast", "needs": ["libn4m"], "note": "The CLI replay tests run the sibling Methods Python sources (src/nirs4all-methods) on the cohort libn4m.", "cmd": ["cargo", "test", "--workspace"]},
@@ -129,7 +129,7 @@
         "torch_cpu_from": ".github/actions/test-environment/action.yml"
       },
       "publishes": {"crates": [], "pypi": ["nirs4all"], "npm": []},
-      "release": {"tags": ["{version}"], "github_release": true},
+      "release": {"tags": ["{version}"]},
       "gates": [
         {
           "id": "sdk-pytest-pr",

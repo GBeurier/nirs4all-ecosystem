@@ -176,18 +176,34 @@ python3 scripts/n4a_cohort.py release-plan --report <build-root>/latest-report.j
 ```
 
 For each source member, in chain order: the tested commit, version and tag,
-the workflows that tag (or, for the SDK, the published GitHub release) fires,
+the workflows triggered by that tag,
 the registry packages to wait for and their current state, then the consumer
 pin updates that follow. It is **blocked** when the run did not pass, when pins
 were aligned, when a version is already published (bump, then re-test), when a
 tag exists on another commit, when a member was tested from a dirty tree, or
-when the tested commit is not on the default branch.
+when the tested commit is not on the default branch. Each source member must
+have a passing or cached result for every gate in the selected tier. A successful
+pin check or a filtered run missing a required gate cannot authorize a release.
 
 `--execute --confirm <first 16 hex of the manifest digest>` is for the
 maintainer only: it requires `GH_TOKEN` for the `GBeurier` account, creates
 each tag (or GitHub release) on the tested commit only, then waits until every
 package of that member is on its registry before the next member. Rerunning it
 skips tags that already point at the tested commit and refuses any other.
+
+## Reproduce the Python 1.8.0 cohort
+
+Use [sdk-1.8.0.n4a.json](contracts/release/cohort/sdk-1.8.0.n4a.json) for the
+Linux Python SDK and DAG-ML rebuild. Both source tags are checked against
+their commits. The other Python owners come from the registry. Run
+`python3 scripts/n4a_cohort.py run --manifest docs/contracts/release/cohort/sdk-1.8.0.n4a.json`.
+Append `--stop-after pins` for a source and requirements check only.
+
+This manifest leaves the Friday Studio cohort unchanged. The full tier covers
+the gates listed in the member recipes. Use the SDK full suite for the remaining
+pipeline and serial tests and the [installed workflow and mixed process checks](contracts/release/ARTIFACT_GRAPH.md)
+for R, Octave, Node and the external workers. The Python SDK publisher runs on
+a numeric tag push. Its recovery workflow verifies an existing tag on main.
 
 ## Known limits
 

@@ -285,6 +285,45 @@ def test_release_plan_refuses_failed_runs_and_aligned_pins(tmp_path: Path) -> No
     assert any("must require nirs4all-io 0.3.6" in line for line in plan["consumer_pin_updates"])
 
 
+@pytest.mark.parametrize(
+    ("layer", "status", "missing"),
+    [("io", "passed", False), ("io", "cached", False), ("io", "blocked", True), ("core", "passed", True)],
+)
+def test_release_plan_checks_successful_gates_for_their_own_member(tmp_path, layer, status, missing):
+    report = _report(steps=[{"layer": layer, "name": "io-cargo-test", "status": status}])
+    cohort.release_plan(_plan_args(tmp_path, report))
+    plan = json.loads((tmp_path / "plan.json").read_text())
+    assert any("io-cargo-test" in blocker for blocker in plan["blockers"]) == missing
+
+
+def test_pins_only_report_cannot_qualify_the_full_sdk_tier(tmp_path):
+    report = _report(tier="full", steps=[{"layer": "pins", "name": "cargo patch", "status": "passed"}])
+    report["members"] = {"sdk": {"published": False, "commit": "a" * 40, "versions": {"sources": {"python": "1.8.0"}}}}
+    cohort.release_plan(_plan_args(tmp_path, report))
+    plan = json.loads((tmp_path / "plan.json").read_text())
+    blockers = " ".join(plan["blockers"])
+    for gate in ("sdk-pytest-pr", "sdk-pytest-integration-api", "sdk-pytest-integration-parity"):
+        assert gate in blockers
+
+
+def test_sdk_cohort_selects_tagged_sources_and_checks_published_owners():
+    recipes, _ = cohort.load_recipes(cohort.DEFAULT_MEMBERS)
+    manifest = cohort.load_manifest(ROOT / "docs/contracts/release/cohort/sdk-1.8.0.n4a.json", [], recipes)
+    assert manifest["tier"] == "full" and manifest["pin_alignment"] == "refuse"
+    members = manifest["members"]
+    assert {key for key, spec in members.items() if not spec.published} == {"sdk", "dag_ml"}
+    for key in ("sdk", "dag_ml"):
+        spec = members[key]
+        assert spec.ref.startswith("refs/tags/") and cohort.COMMIT_RE.fullmatch(spec.expected_commit)
+    for key in ("core", "methods", "formats", "io", "dag_ml_data"):
+        assert members[key].version
+    assert cohort.COMMIT_RE.fullmatch(members["methods"].native_ref)
+    assert recipes["sdk"].data["release"] == {"tags": ["{version}"]}
+    for key, crates in (("dag_ml", {"dag-ml-cli", "dag-ml-wasm", "dag-ml-capi"}),
+                        ("io", {"nirs4all-io-cli", "nirs4all-io-capi"})):
+        assert crates <= set(recipes[key].data["publishes"]["crates"])
+
+
 def test_release_plan_orders_members_and_requires_confirmation(tmp_path: Path) -> None:
     report = _report()
     assert cohort.release_plan(_plan_args(tmp_path, report)) == 2  # commit is absent from the (empty) sibling
