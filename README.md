@@ -6,6 +6,9 @@
 > own access rights). This repository only **references a specific commit** of
 > each; it does not contain their code.
 
+See the [18 December SDK snapshot](snapshots/SDK_2026-12-18.md) for the
+multimodal packages, tested operations and pending npm distribution.
+
 ## Current owner cohort — November 2026
 
 The active [manifest](docs/contracts/release/aggregation-manifest.n4a.json) and

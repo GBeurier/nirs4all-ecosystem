@@ -199,6 +199,29 @@ their commits. The other Python owners come from the registry. Run
 `python3 scripts/n4a_cohort.py run --manifest docs/contracts/release/cohort/sdk-1.8.0.n4a.json`.
 Append `--stop-after pins` for a source and requirements check only.
 
+The [original hosted run](https://github.com/GBeurier/nirs4all-ecosystem/actions/runs/50363092058)
+exposed two test failures. Use Rust 1.96.0 for the original DAG C harness.
+Newer Cargo layouts can put a test and its dynamic library in different
+directories. The original SDK replay check can also exceed its tolerance
+when a float32 model sees the same rows in a different batch order.
+
+To reproduce the [corrected run](https://github.com/GBeurier/nirs4all-ecosystem/actions/runs/50383472220),
+keep the manifest, full tier and refusal of pin changes. Set the workflow
+inputs `dag_ml` and `sdk` to the following commits, or use these CLI overrides.
+
+```bash
+python3 scripts/n4a_cohort.py run \
+  --manifest docs/contracts/release/cohort/sdk-1.8.0.n4a.json \
+  --set dag_ml=14cd1e03c035d528966a3ae814890329ce53a606 \
+  --set sdk=4274e6c20e6e3a7d4e9c8cef50312d47a7ae7d1c
+```
+
+DAG now resolves the selected library through Cargo when the sibling is
+absent. The SDK checks replay against the original model in matching
+orders and separately checks the effect of batch order in target units.
+The runtime source matches the release tags. The two test revisions
+leave the published artifacts unchanged.
+
 This manifest leaves the Friday Studio cohort unchanged. The full tier covers
 the gates listed in the member recipes. Use the SDK full suite for the remaining
 pipeline and serial tests and the [installed workflow and mixed process checks](contracts/release/ARTIFACT_GRAPH.md)
