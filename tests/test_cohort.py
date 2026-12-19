@@ -306,9 +306,13 @@ def test_pins_only_report_cannot_qualify_the_full_sdk_tier(tmp_path):
         assert gate in blockers
 
 
-def test_sdk_cohort_selects_tagged_sources_and_checks_published_owners():
+@pytest.mark.parametrize(("sdk", "dag", "core"), [("1.8.0", "0.12.0", "0.9.0"), ("1.9.0", "0.12.1", "0.10.0")])
+def test_sdk_cohort_selects_tagged_sources_and_checks_published_owners(sdk: str, dag: str, core: str) -> None:
     recipes, _ = cohort.load_recipes(cohort.DEFAULT_MEMBERS)
-    manifest = cohort.load_manifest(ROOT / "docs/contracts/release/cohort/sdk-1.8.0.n4a.json", [], recipes)
+    manifest = cohort.load_manifest(ROOT / f"docs/contracts/release/cohort/sdk-{sdk}.n4a.json", [], recipes)
+    assert manifest["members"]["sdk"].ref == f"refs/tags/{sdk}"
+    assert manifest["members"]["dag_ml"].ref == f"refs/tags/v{dag}"
+    assert manifest["members"]["core"].version == core
     assert manifest["tier"] == "full" and manifest["pin_alignment"] == "refuse"
     members = manifest["members"]
     assert {key for key, spec in members.items() if not spec.published} == {"sdk", "dag_ml"}

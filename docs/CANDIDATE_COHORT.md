@@ -191,6 +191,22 @@ each tag (or GitHub release) on the tested commit only, then waits until every
 package of that member is on its registry before the next member. Rerunning it
 skips tags that already point at the tested commit and refuses any other.
 
+## Rebuild the Python 1.9.0 cohort
+
+Use [sdk-1.9.0.n4a.json](contracts/release/cohort/sdk-1.9.0.n4a.json)
+to build the Linux SDK and DAG-ML 0.12.1 CLI against the published
+Core 0.10.0 wheel and the other pinned owners. The manifest checks
+the SDK and DAG-ML commits and refuses dependency range changes.
+
+```bash
+python3 scripts/n4a_cohort.py run \
+  --manifest docs/contracts/release/cohort/sdk-1.9.0.n4a.json
+```
+
+Before the SDK tag is available, append `--set sdk=9e6575076535e764618d4bda899e1b9a8b0f9dfa`
+to build the exact release candidate. The separate installed-client
+checks in Core exercise split placement and validation selection.
+
 ## Reproduce the Python 1.8.0 cohort
 
 Use [sdk-1.8.0.n4a.json](contracts/release/cohort/sdk-1.8.0.n4a.json) for the
