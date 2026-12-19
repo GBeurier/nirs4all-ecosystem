@@ -132,13 +132,11 @@ def test_cutover_gates_target_selected_rc_worktrees() -> None:
     assert "{workspace_root}/dag-ml" not in serialized
     assert "{workspace_root}/dag-ml-data" not in serialized
     assert '"cwd": "nirs4all-ecosystem"' not in serialized
-    assert '"cwd": "nirs4all-tools"' not in serialized
     assert '"cwd": "nirs4all-lite"' not in serialized
     for expected in (
         "_worktrees/RC-v1-nirs4all-python",
         "_worktrees/RC-v1-studio",
         "_worktrees/RC-v1-web",
-        "_worktrees/RC-v1-tools",
         "_worktrees/RC-v1-cluster",
         "_worktrees/RC-v1-providers",
         "_worktrees/RC-v1-dagml",

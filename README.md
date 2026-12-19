@@ -105,7 +105,8 @@ open item) is frozen in [snapshots/ECOSYSTEM_2026-11-03.md](snapshots/ECOSYSTEM_
 
 The **8 October** local qualification passed **11/11 scenarios and 70 artifacts**;
 the [published evidence ledger](docs/contracts/e2e/latest-runtime-evidence-ledger.n4a.json)
-preserves those sources, numerical tolerances and local performance results.
+preserves those sources, numerical tolerances and local performance results,
+without the legacy-converter scenario retired with `nirs4all-tools` on 19 December 2026.
 Python/DAG refit predictions matched; browser predictions met their declared
 tolerance. Cross-validation metrics were not asserted identical. This cohort
 update preserves that historical evidence; it does not record a new scientific
@@ -135,7 +136,6 @@ hosted workflows package and verify deliveries, with short platform UI checks.
 | `nirs4all-core` | `main` | public portable aggregate owner |
 | `nirs4all-r` | `main` | public independent R product |
 | `nirs4all-providers` | `main` | public provider/client contracts and Python client |
-| `nirs4all-tools` | `main` | public migration/conversion tools |
 | `nirs4all-ui` | `main` | public shared Studio/Web React components |
 | `nirs4all-cockpit` | `main` | public release/status cockpit |
 | `nirs4all-org` | `main` | public |

@@ -6,7 +6,7 @@ The canonical scenario contract lives at
 The suite deliberately separates planning from execution:
 
 - `python3 scripts/n4a_e2e_scenarios.py validate` validates the manifest.
-- `python3 scripts/n4a_e2e_scenarios.py list` lists the eleven scenarios.
+- `python3 scripts/n4a_e2e_scenarios.py list` lists the ten scenarios.
 - `python3 scripts/n4a_e2e_scenarios.py plan --json` renders tool/env blockers
   without running long tests.
 - `python3 scripts/n4a_e2e_scenarios.py run <scenario-id>` is a dry run.
@@ -75,7 +75,7 @@ surface to review before any production switch: they expose what remains hybrid
 without relying on skipped or xfailed tests.
 
 Current scenario and V1 phase coverage is strict for the declared scenario set:
-every parity-tagged scenario has at least one strict parity check, all eleven
+every parity-tagged scenario has at least one strict parity check, all ten
 scenarios are strict for their declared scope, and no V1 phase remains in
 `contract` or `gap` status. Runtime import/descriptor checks that point to
 artifacts with numeric comparison ledgers are strict; the archived Rust wrapper
@@ -111,7 +111,7 @@ requirements are rejected unless they are explicitly added to that debt list.
 
 ## Orchestrated scenario set
 
-The manifest intentionally stays at eleven complex scenarios. The validator enforces
+The manifest intentionally stays at ten complex scenarios. The validator enforces
 that count and the tests assert the expected handoff for each workflow:
 
 | Scenario | Primary orchestration proof |
@@ -121,7 +121,6 @@ that count and the tests assert the expected handoff for each workflow:
 | `e2e-wasm-open-repo-pipeline-alt-dataset` | A Python oracle opens and reruns the repository descriptor, then a fresh Web/WASM session imports the same pipeline over a nirs4all-providers/nirs4all-datasets catalog dataset and compares predictions. |
 | `e2e-multimodal-python-r-wasm-roundtrip` | Python persists and reopens the multimodal pipeline artifact, R/WASM consume the dense-fused artifacts with strict numeric parity against the Python oracle, and client-side nirs4all-core JavaScript/WASM imports the same multimodal pipeline/dataset hashes with zero backend calls. |
 | `e2e-multisource-branching-stacking-replay` | Python builds, persists and reopens multisource stacking replay evidence before native/core replay verifies score and prediction-vector parity. |
-| `e2e-converter-legacy-save-predictions-web` | Python converts a legacy save and Web renders the lowered prediction result panels. |
 | `e2e-dataset-provider-repository-roundtrip` | Providers materialize a deterministic NIRS CSV dataset, publish a repository descriptor, and Python/R/JavaScript-WASM core surfaces execute the same pipeline with strict prediction parity. |
 | `e2e-pipeline-generation-performance-compare` | Python persists and reopens one generated candidate, then Web/native runtimes compare prediction and performance evidence. |
 | `e2e-cluster-dag-rights-client-core` | Cluster DAG execution on the public `F01_regression` fixture is compared with a local Python numeric oracle and core handoff checks. |

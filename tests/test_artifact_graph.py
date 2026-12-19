@@ -96,8 +96,8 @@ def test_sdk_wheel_change_uses_existing_native_sidecar_and_retests_papers_reader
     assert set(builds) == {
         "sdk.python-wheel", "studio.linux-installer", "studio.windows-installer", "studio.docker-image"
     }
-    assert {"studio.macos-installer", "papers.readers-check", "tools.target-check"} <= checks.keys()
-    assert "sdk.python-wheel" in checks["tools.target-check"]["candidate_inputs"]
+    assert {"studio.macos-installer", "papers.readers-check"} <= checks.keys()
+    assert "sdk.python-wheel" in checks["papers.readers-check"]["candidate_inputs"]
     assert "studio.sidecar" in builds["studio.linux-installer"]["baseline_inputs"]
 
 

@@ -26,8 +26,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       local-cargo: ${{ steps.plan.outputs.local-cargo }}
-      tools-base: ${{ steps.plan.outputs.tools-base }}
-      tools-head: ${{ steps.plan.outputs.tools-head }}
       packages: ${{ steps.plan.outputs.packages }}
       changed: ${{ steps.plan.outputs.changed }}
       domains: ${{ steps.plan.outputs.domains }}
@@ -57,7 +55,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python scripts/n4a_weekday_changes.py --output impact.json --cursor .impact/heads.json --cargo-inventory .impact/manifests.json
-          jq -r '.sources["nirs4all-tools"] | "tools-base="+(.base // ""),"tools-head="+(.head // "")' impact.json >> "$GITHUB_OUTPUT"
           jq -r '"local-cargo=" + (.local_cargo_job | tojson)' impact.json >> "$GITHUB_OUTPUT"
           jq -cr '"packages=" + (.locked_cli_candidates | tojson)' impact.json >> "$GITHUB_OUTPUT"
           jq -r '"changed=" + ((.sources | length > 0) | tostring)' impact.json >> "$GITHUB_OUTPUT"
@@ -154,22 +151,13 @@ jobs:
           packages = json.loads(os.environ["JOB"])["packages"]
           subprocess.run(["cargo", "test", "--locked", *[arg for p in packages for arg in ("-p", p)]], check=True)
 
-  tools-tests:
-    needs: impact
-    if: needs.impact.outputs.tools-base != ''
-    uses: ./.github/workflows/test-impact.yml
-    with:
-      tools_base: ${{ needs.impact.outputs.tools-base }}
-      tools_head: ${{ needs.impact.outputs.tools-head }}
-
   checkpoint:
-    needs: [impact, domains, windows-cli, local-cargo, tools-tests]
+    needs: [impact, domains, windows-cli, local-cargo]
     if: >-
       ${{ !cancelled() && github.event_name != 'pull_request' &&
           needs.impact.result == 'success' && needs.impact.outputs.changed == 'true' &&
           (needs.domains.result == 'success' || needs.domains.result == 'skipped') &&
           (needs.windows-cli.result == 'success' || needs.windows-cli.result == 'skipped') &&
-          (needs.tools-tests.result == 'success' || needs.tools-tests.result == 'skipped') &&
           (needs.local-cargo.result == 'success' || needs.local-cargo.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:

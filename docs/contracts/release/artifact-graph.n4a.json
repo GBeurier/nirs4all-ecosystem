@@ -25,7 +25,6 @@
     "nirs4all-repository": "22c14b69040660af19d769e87621d1f377ff61ff",
     "nirs4all-server": "bf3945a4932df6af1881fb5aa85a12601d1aae07",
     "nirs4all-studio": "21274d093efc947024d8905b6044b8bebc270028",
-    "nirs4all-tools": "28f0a2a36b9f3cdeb2fdc0a32348734e9b9855a3",
     "nirs4all-ui": "dd8127b62da719b0511a16488d4e446e23637b88",
     "nirs4all-web": "e04c8a8b0e07c66748d97c1dbc6900489fd8ab67"
   },
@@ -492,12 +491,6 @@
       "evidence": ["package.json", ".github/workflows/deploy-pages.yml"],
       "inputs": {"ui.npm": "bundle"}
     },
-    "sdk.migration-check": {
-      "repository": "nirs4all",
-      "action": "qualify",
-      "evidence": ["pyproject.toml"],
-      "inputs": {"sdk.python-wheel": "runtime", "tools.python-wheel": "runtime"}
-    },
     "sdk.mixed-process-check": {
       "repository": "nirs4all",
       "action": "qualify",
@@ -563,18 +556,6 @@
       "action": "assemble",
       "evidence": [".github/workflows/release-unified.yml", "scripts/python-wheel-lock.cjs"],
       "inputs": {"core.python-wheel": "bundle", "dag.python-wheel": "bundle", "datasets.python-wheel": "bundle", "dmd.python-wheel": "bundle", "io.python-wheel": "bundle", "methods.python-wheels": "bundle", "sdk.python-wheel": "bundle", "studio.frontend": "bundle", "studio.sidecar": "bundle"}
-    },
-    "tools.python-wheel": {
-      "repository": "nirs4all-tools",
-      "action": "build",
-      "evidence": ["pyproject.toml", ".github/workflows/publish.yml"],
-      "inputs": {}
-    },
-    "tools.target-check": {
-      "repository": "nirs4all-tools",
-      "action": "qualify",
-      "evidence": ["pyproject.toml"],
-      "inputs": {"sdk.python-wheel": "runtime", "tools.python-wheel": "runtime"}
     },
     "ui.demo": {
       "repository": "nirs4all-ui",

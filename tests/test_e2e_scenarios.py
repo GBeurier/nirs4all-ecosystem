@@ -413,84 +413,6 @@ def _synthetic_evidence_payload(path: Path) -> dict:
                 },
             },
         }
-    if key == "legacy-converter/python-open-pipeline.json":
-        return {
-            "schema_version": "n4a.e2e.python_open_pipeline.v1",
-            "scenario_id": "e2e-converter-legacy-save-predictions-web",
-            "status": "passed",
-            "legacy_workspace_opened": True,
-            "converted_workspace_reopened": True,
-            "store_reopened_read_only": True,
-            "sqlite_integrity_ok": True,
-            "sqlite_foreign_key_check_ok": True,
-            "required_tables_present": True,
-            "runtime_result_reopened": True,
-            "pipeline_metadata_reopened": True,
-            "chain_metadata_reopened": True,
-            "prediction_metadata_reopened": True,
-            "store_hash_match": True,
-            "array_hash_match": True,
-            "manifest_source_fingerprint_match": True,
-            "report_verification_summary_match": True,
-            "store_user_version": 2,
-            "expected_store_user_version": 2,
-            "store_user_version_match": True,
-            "row_counts_match_report": True,
-            "workspace_artifact_counts_match_store": True,
-            "run_pipeline_fk_match": True,
-            "chain_pipeline_fk_match": True,
-            "prediction_pipeline_fk_match": True,
-            "prediction_chain_fk_match": True,
-            "pipeline_dataset_match": True,
-            "chain_dataset_match": True,
-            "chain_model_class_match": True,
-            "chain_model_name_match": True,
-            "runtime_result_pipeline_id_match": True,
-            "runtime_result_prediction_id_match": True,
-            "runtime_result_rows_match": True,
-            "array_prediction_id_match": True,
-            "array_rows_match": True,
-            "pipeline_step_count": 2,
-            "pipeline_classes": ["sklearn.cross_decomposition.PLSRegression"],
-            "prediction_rows": 3,
-            "workspace_row_counts": {"runs": 1, "pipelines": 1, "chains": 1, "predictions": 1, "arrays": 1},
-            "store_row_counts": {"chains": 1, "pipelines": 1, "predictions": 1, "runs": 1},
-            "fingerprints": {
-                "store_sha256": "sha256:" + "3" * 64,
-                "runtime_array_sha256": "sha256:" + "4" * 64,
-            },
-            "converted": {
-                "run_id": "run-2024-legacy",
-                "pipeline_id": "pipeline-pls",
-                "chain_id": "chain-1",
-                "prediction_id": "pred-loose-001",
-                "dataset_name": "cassava-drymatter-2024",
-                "model_name": "PLSRegression",
-                "model_class": "sklearn.cross_decomposition.PLSRegression",
-                "metric": "rmse",
-                "task_type": "regression",
-                "prediction_scope": "loose-predictions",
-                "prediction_level": "prediction-row",
-                "run_datasets": ["cassava-drymatter-2024"],
-                "pipeline_config": {"source_kind": "loose-predictions"},
-                "pipeline_generator_choices": [],
-            },
-        }
-    if key == "legacy-converter/python-rerun-pipeline.json":
-        return {
-            "schema_version": "n4a.e2e.python_rerun_pipeline.v1",
-            "scenario_id": "e2e-converter-legacy-save-predictions-web",
-            "status": "passed",
-            "converted_workspace_reopened": True,
-            "pipeline_reopened": True,
-            "python_rerun_executed": True,
-            "finite_predictions": True,
-            "prediction_rows": 3,
-            "prediction_max_abs_delta": 0,
-            "prediction_tolerance": 1e-6,
-            "rmse_delta": 0,
-            "rmse_tolerance": 1e-6,
-        }
     if key == "custom-app-host/custom-host-python-open.json":
         return {
             "schema_version": "n4a.e2e.python_open_pipeline.v1",
@@ -1031,7 +953,7 @@ def test_cross_language_e2e_manifest_validates_current_contract() -> None:
 
     manifest = e2e.validate_scenarios(MANIFEST)
 
-    assert len(manifest["scenarios"]) == 11
+    assert len(manifest["scenarios"]) == 10
     tags = {tag for scenario in manifest["scenarios"] for tag in scenario["tags"]}
     assert "multimodal" in tags
     assert "multisource" in tags
@@ -1056,7 +978,7 @@ def test_cross_language_e2e_docs_list_every_orchestrated_scenario() -> None:
     documented_ids = re.findall(r"\| `(e2e-[^`]+)` \|", docs)
 
     assert documented_ids == [scenario["id"] for scenario in manifest["scenarios"]]
-    assert len(documented_ids) == 11
+    assert len(documented_ids) == 10
 
 
 def test_cross_language_e2e_declares_requested_complex_workflows() -> None:
@@ -1094,11 +1016,6 @@ def test_cross_language_e2e_declares_requested_complex_workflows() -> None:
             "languages": {"python", "native"},
             "repos": {"nirs4all", "nirs4all-core", "dag-ml"},
             "tags": {"multisource", "pipeline", "parity", "pipeline_generation"},
-        },
-        "e2e-converter-legacy-save-predictions-web": {
-            "languages": {"python", "web"},
-            "repos": {"nirs4all-tools", "nirs4all-web"},
-            "tags": {"workspace_save", "predictions", "web_results"},
         },
         "e2e-dataset-provider-repository-roundtrip": {
             "languages": {"python", "r", "javascript_wasm"},
@@ -1172,11 +1089,6 @@ def test_cross_language_e2e_suite_spans_requested_surface_families() -> None:
             languages={"python", "r", "javascript_wasm", "web"},
             tags={"pipeline", "predictions", "web_results"},
             repos={"nirs4all-core", "nirs4all-ui", "nirs4all-web"},
-        ),
-        "converter_save_predictions": _match(
-            languages={"python", "web"},
-            tags={"workspace_save", "predictions", "web_results"},
-            repos={"nirs4all-tools", "nirs4all-web"},
         ),
         "multimodal_roundtrip": _match(
             languages={"python", "r", "javascript_wasm"},
@@ -1596,39 +1508,6 @@ def test_cross_language_e2e_repository_forced_refit_has_strict_artifact_evidence
                     "python_open_pipeline": "strict",
                     "python_parity": "strict",
                     "python_rerun_pipeline": "strict",
-                },
-            },
-        ),
-        (
-            "e2e-converter-legacy-save-predictions-web",
-            {
-                "steps": ["convert-legacy-save", "python-rerun-converted-pipeline", "web-open-predictions"],
-                "languages": {"python", "javascript_wasm", "web"},
-                "tags": {"workspace_save", "predictions", "web_results", "pipeline", "parity"},
-                "tools": {"python3.11", "npm"},
-                "produces": {
-                    "converted-workspace.n4a.json",
-                    "predictions.rt_result.json",
-                    "python-open-pipeline.json",
-                    "python-rerun-pipeline.json",
-                    "web-results-panels.json",
-                },
-                "commands": {
-                    "test_legacy_save_predictions_web.py",
-                    "test_python_rerun_converted_pipeline",
-                    "smoke:converted-predictions",
-                },
-                "evidence": {
-                    "legacy fixture values",
-                    "Python reopened converted workspace/pipeline metadata ledger",
-                    "Python rerun converted workspace",
-                    "Web opens converted predictions",
-                },
-                "phase_statuses": {
-                    "python_open_pipeline": "strict",
-                    "python_rerun_pipeline": "strict",
-                    "python_parity": "strict",
-                    "wasm_web_reuse": "strict",
                 },
             },
         ),
@@ -2054,7 +1933,7 @@ def test_cross_language_e2e_manifest_requires_exact_scenario_count(tmp_path: Pat
     manifest_path = tmp_path / "scenarios.json"
     _write_json(manifest_path, manifest)
 
-    with pytest.raises(e2e.E2EScenarioError, match="expected exactly 11 scenarios"):
+    with pytest.raises(e2e.E2EScenarioError, match="expected exactly 10 scenarios"):
         e2e.validate_scenarios(manifest_path)
 
 
@@ -2716,7 +2595,7 @@ def test_cross_language_e2e_cli_list_and_plan_json() -> None:
         check=True,
     )
     scenario_ids = json.loads(listed.stdout)
-    assert len(scenario_ids) == 11
+    assert len(scenario_ids) == 10
     assert "e2e-wasm-open-repo-pipeline-alt-dataset" in scenario_ids
 
     planned = subprocess.run(
@@ -2757,8 +2636,8 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
     )
     report = json.loads(covered.stdout)
 
-    assert report["scenario_count"] == 11
-    assert report["expected_scenario_count"] == 11
+    assert report["scenario_count"] == 10
+    assert report["expected_scenario_count"] == 10
     assert report["gate_scope"] == {
         "coverage_gate": "manifest_contract_only",
         "full_strict_ready_meaning": (
@@ -2775,23 +2654,23 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
             "batches and before Python/Studio production switches."
         ),
     }
-    assert report["evidence_levels"] == {"strict": 11}
+    assert report["evidence_levels"] == {"strict": 10}
     assert report["required_languages"] == {
-        "javascript_wasm": 8,
+        "javascript_wasm": 7,
         "matlab_octave": 1,
-        "python": 11,
+        "python": 10,
         "r": 5,
-        "web": 5,
+        "web": 4,
     }
     assert report["languages"] == {
-        "javascript_wasm": 8,
+        "javascript_wasm": 7,
         "matlab_octave": 1,
         "native": 6,
-        "python": 11,
+        "python": 10,
         "r": 5,
         "rust": 1,
         "rust_archive": 1,
-        "web": 5,
+        "web": 4,
     }
     assert report["required_tags"] == {
         "custom_app_host": 1,
@@ -2800,13 +2679,13 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
         "multimodal": 1,
         "multisource": 1,
         "papers": 1,
-        "parity": 11,
-        "pipeline": 11,
+        "parity": 10,
+        "pipeline": 10,
         "pipeline_generation": 2,
-        "predictions": 6,
+        "predictions": 5,
         "repository": 3,
-        "web_results": 5,
-        "workspace_save": 6,
+        "web_results": 4,
+        "workspace_save": 5,
     }
     assert report["debt_summary"]["strictness_gap_count"] == 0
     assert report["debt_summary"]["full_strict_ready"] is True
@@ -2814,14 +2693,14 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
     assert report["debt_summary"]["non_strict_scenarios"] == []
     assert report["debt_summary"]["contract_parity_check_count"] == 0
     assert report["debt_summary"]["parity_check_evidence_levels"] == {
-        "strict": 31,
+        "strict": 30,
     }
     assert report["debt_summary"]["scenarios_without_strict_parity_check"] == []
     assert report["debt_summary"]["strict_non_numeric_check_count"] == 0
     assert report["debt_summary"]["strict_non_numeric_checks"] == {}
     assert report["debt_summary"]["v1_contract_phase_count"] == 0
     assert report["debt_summary"]["v1_gap_phase_count"] == 0
-    assert report["debt_summary"]["v1_not_applicable_phase_count"] == 25
+    assert report["debt_summary"]["v1_not_applicable_phase_count"] == 23
     assert report["debt_summary"]["scenario_phase_debt"]["e2e-r-dataset-io-pipeline-save"] == {
         "strictness_gaps": 0,
         "contract_phases": [],
@@ -2867,15 +2746,6 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
         "strict_parity_checks": 2,
         "strict_non_numeric_checks": 0,
     }
-    assert report["debt_summary"]["scenario_phase_debt"]["e2e-converter-legacy-save-predictions-web"] == {
-        "strictness_gaps": 0,
-        "contract_phases": [],
-        "gap_phases": [],
-        "not_applicable_phases": ["papers_export", "repository_forced_best_refit"],
-        "contract_parity_checks": 0,
-        "strict_parity_checks": 1,
-        "strict_non_numeric_checks": 0,
-    }
     assert report["debt_summary"]["scenario_phase_debt"]["e2e-dataset-provider-repository-roundtrip"] == {
         "strictness_gaps": 0,
         "contract_phases": [],
@@ -2885,7 +2755,7 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
         "strict_parity_checks": 3,
         "strict_non_numeric_checks": 0,
     }
-    assert len(report["scenario_details"]) == 11
+    assert len(report["scenario_details"]) == 10
     details = {detail["id"]: detail for detail in report["scenario_details"]}
     multimodal = details["e2e-multimodal-python-r-wasm-roundtrip"]
     assert multimodal["status"] == "ready"
@@ -2932,11 +2802,10 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
         "nirs4all-papers": 1,
         "nirs4all-providers": 3,
         "nirs4all-repository": 3,
-        "nirs4all-tools": 1,
         "nirs4all-ui": 3,
         "nirs4all-web": 5,
     }
-    assert report["ready_count"] + report["blocked_count"] == 11
+    assert report["ready_count"] + report["blocked_count"] == 10
     assert set(report["v1_refactor_phase_status_counts"]) == {
         "python_open_pipeline",
         "python_rerun_pipeline",
@@ -2946,12 +2815,12 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
         "wasm_web_reuse",
     }
     expected_phase_counts = {
-        "python_open_pipeline": {"strict": 9, "contract": 0, "gap": 0, "not_applicable": 2},
-        "python_rerun_pipeline": {"strict": 10, "contract": 0, "gap": 0, "not_applicable": 1},
-        "python_parity": {"strict": 11, "contract": 0, "gap": 0, "not_applicable": 0},
-        "papers_export": {"strict": 1, "contract": 0, "gap": 0, "not_applicable": 10},
-        "repository_forced_best_refit": {"strict": 2, "contract": 0, "gap": 0, "not_applicable": 9},
-        "wasm_web_reuse": {"strict": 8, "contract": 0, "gap": 0, "not_applicable": 3},
+        "python_open_pipeline": {"strict": 8, "contract": 0, "gap": 0, "not_applicable": 2},
+        "python_rerun_pipeline": {"strict": 9, "contract": 0, "gap": 0, "not_applicable": 1},
+        "python_parity": {"strict": 10, "contract": 0, "gap": 0, "not_applicable": 0},
+        "papers_export": {"strict": 1, "contract": 0, "gap": 0, "not_applicable": 9},
+        "repository_forced_best_refit": {"strict": 2, "contract": 0, "gap": 0, "not_applicable": 8},
+        "wasm_web_reuse": {"strict": 7, "contract": 0, "gap": 0, "not_applicable": 3},
     }
     assert report["v1_refactor_phase_status_counts"] == expected_phase_counts
     scenario_ids_by_phase = report["v1_refactor_phase_scenario_ids"]
@@ -2968,7 +2837,6 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
     }
     assert set(scenario_ids_by_phase["wasm_web_reuse"]["strict"]) == {
         "e2e-core-ui-custom-app-host",
-        "e2e-converter-legacy-save-predictions-web",
         "e2e-dataset-provider-repository-roundtrip",
         "e2e-pipeline-generation-performance-compare",
         "e2e-formats-io-datasets-methods-language-bindings",
@@ -2977,7 +2845,7 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
         "e2e-wasm-open-repo-pipeline-alt-dataset",
     }
     for counts in expected_phase_counts.values():
-        assert counts["strict"] + counts["contract"] + counts["gap"] + counts["not_applicable"] == 11
+        assert counts["strict"] + counts["contract"] + counts["gap"] + counts["not_applicable"] == 10
         assert counts["strict"] + counts["contract"] >= 1
     for scenario_id, summary in report["scenario_summaries"].items():
         assert summary["steps"] >= 2
@@ -3001,7 +2869,7 @@ def test_cross_language_e2e_cli_coverage_text_prints_debt_summary() -> None:
     assert (
         "debt: full_strict_ready=true strictness_gaps=0 contract_parity_checks=0 "
         "strict_non_numeric_checks=0 v1_contract_phases=0 "
-        "v1_gap_phases=0 v1_not_applicable_phases=25"
+        "v1_gap_phases=0 v1_not_applicable_phases=23"
     ) in covered.stdout
     assert "full strict blockers:" not in covered.stdout
     assert (
@@ -3043,8 +2911,8 @@ def test_cross_language_e2e_cli_coverage_json_out_writes_report(tmp_path: Path) 
     )
     report = json.loads(report_path.read_text(encoding="utf-8"))
 
-    assert "11/11 scenarios" in covered.stdout
-    assert report["scenario_count"] == 11
+    assert "10/10 scenarios" in covered.stdout
+    assert report["scenario_count"] == 10
     assert report["debt_summary"]["strictness_gap_count"] == 0
     assert report["debt_summary"]["contract_parity_check_count"] == 0
     assert report["debt_summary"]["strict_non_numeric_check_count"] == 0
@@ -3077,7 +2945,7 @@ def test_cross_language_e2e_committed_runtime_evidence_ledger_matches_contract()
     assert ledger["source"]["manifest_schema_version"] == manifest["schema_version"]
     assert ".n4a-e2e-artifacts/" in ledger["source"]["runtime_artifacts_policy"]
     assert "evidence-ledger" in ledger["source"]["regenerate"]
-    assert ledger["coverage"]["ready_count"] == 11
+    assert ledger["coverage"]["ready_count"] == 10
     assert ledger["coverage"]["blocked_count"] == 0
     assert {
         key: value
@@ -3100,10 +2968,10 @@ def test_cross_language_e2e_committed_runtime_evidence_ledger_matches_contract()
         "v1_refactor_phase_status_counts": coverage["v1_refactor_phase_status_counts"],
     }
     assert ledger["evidence"] == {
-        "scenario_count": 11,
-        "verified_count": 11,
+        "scenario_count": 10,
+        "verified_count": 10,
         "failed_count": 0,
-        "artifact_count": 70,
+        "artifact_count": 64,
         "failure_count": 0,
         "max_age_seconds": 14400,
     }
@@ -3358,7 +3226,7 @@ def test_cross_language_e2e_cli_evidence_ledger_fails_on_missing_artifacts(tmp_p
     assert failed.returncode == 1
     assert "failures=" in failed.stdout
     assert report["evidence"]["verified_count"] == 0
-    assert report["evidence"]["failed_count"] == 11
+    assert report["evidence"]["failed_count"] == 10
     assert report["evidence"]["failure_count"] > 0
 
 
@@ -3388,7 +3256,7 @@ def test_cross_language_e2e_cli_coverage_markdown_out_writes_debt_board(tmp_path
     assert "| strictness gaps | 0 |" in report
     assert "| strict non-numeric checks | 0 |" in report
     assert "| V1 gap phases | 0 |" in report
-    assert "| V1 not applicable phases | 25 |" in report
+    assert "| V1 not applicable phases | 23 |" in report
     assert "## Strict Numeric Proof Exceptions" in report
     assert "method outputs and predictions match tolerance ledger" not in report
     assert "## Strictness Gap Detail" in report
@@ -3576,22 +3444,6 @@ def test_cross_language_e2e_manifest_declares_known_semantic_gaps() -> None:
     assert (
         "does not publish a repository recipe"
         in flow["e2e-multisource-branching-stacking-replay"]["repository_forced_best_refit"]["applicability"]
-    )
-
-    converter = _scenario_by_id(manifest, "e2e-converter-legacy-save-predictions-web")
-    assert converter["evidence_level"] == "strict"
-    assert converter["strictness_gaps"] == []
-    assert flow["e2e-converter-legacy-save-predictions-web"]["python_open_pipeline"]["status"] == "strict"
-    assert flow["e2e-converter-legacy-save-predictions-web"]["python_rerun_pipeline"]["status"] == "strict"
-    assert flow["e2e-converter-legacy-save-predictions-web"]["python_parity"]["status"] == "strict"
-    assert flow["e2e-converter-legacy-save-predictions-web"]["wasm_web_reuse"]["status"] == "strict"
-    assert (
-        flow["e2e-converter-legacy-save-predictions-web"]["papers_export"]["status"]
-        == "not_applicable"
-    )
-    assert (
-        flow["e2e-converter-legacy-save-predictions-web"]["repository_forced_best_refit"]["status"]
-        == "not_applicable"
     )
 
     dataset_roundtrip = _scenario_by_id(manifest, "e2e-dataset-provider-repository-roundtrip")

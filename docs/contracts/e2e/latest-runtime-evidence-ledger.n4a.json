@@ -3,18 +3,18 @@
     "blocked_count": 0,
     "contract_parity_check_count": 0,
     "evidence_levels": {
-      "strict": 11
+      "strict": 10
     },
-    "expected_scenario_count": 11,
+    "expected_scenario_count": 10,
     "full_strict_blockers": [],
     "full_strict_ready": true,
-    "ready_count": 11,
+    "ready_count": 10,
     "required_languages": {
-      "javascript_wasm": 8,
+      "javascript_wasm": 7,
       "matlab_octave": 1,
-      "python": 11,
+      "python": 10,
       "r": 5,
-      "web": 5
+      "web": 4
     },
     "required_tags": {
       "custom_app_host": 1,
@@ -23,71 +23,71 @@
       "multimodal": 1,
       "multisource": 1,
       "papers": 1,
-      "parity": 11,
-      "pipeline": 11,
+      "parity": 10,
+      "pipeline": 10,
       "pipeline_generation": 2,
-      "predictions": 6,
+      "predictions": 5,
       "repository": 3,
-      "web_results": 5,
-      "workspace_save": 6
+      "web_results": 4,
+      "workspace_save": 5
     },
-    "scenario_count": 11,
+    "scenario_count": 10,
     "strict_non_numeric_check_count": 0,
     "strictness_gap_count": 0,
     "v1_contract_phase_count": 0,
     "v1_gap_phase_count": 0,
-    "v1_not_applicable_phase_count": 25,
+    "v1_not_applicable_phase_count": 23,
     "v1_refactor_phase_status_counts": {
       "papers_export": {
         "contract": 0,
         "gap": 0,
-        "not_applicable": 10,
+        "not_applicable": 9,
         "strict": 1
       },
       "python_open_pipeline": {
         "contract": 0,
         "gap": 0,
         "not_applicable": 2,
-        "strict": 9
+        "strict": 8
       },
       "python_parity": {
         "contract": 0,
         "gap": 0,
         "not_applicable": 0,
-        "strict": 11
+        "strict": 10
       },
       "python_rerun_pipeline": {
         "contract": 0,
         "gap": 0,
         "not_applicable": 1,
-        "strict": 10
+        "strict": 9
       },
       "repository_forced_best_refit": {
         "contract": 0,
         "gap": 0,
-        "not_applicable": 9,
+        "not_applicable": 8,
         "strict": 2
       },
       "wasm_web_reuse": {
         "contract": 0,
         "gap": 0,
         "not_applicable": 3,
-        "strict": 8
+        "strict": 7
       }
     }
   },
   "current_recipe": {
     "manifest": "docs/contracts/e2e/cross-language-scenarios.n4a.json",
     "manifest_schema_version": "n4a.cross-language-e2e/v1",
-    "manifest_sha256": "2ee2754cd4de9b146e82b2dfb5b9447b337d24bf13eea3a2b7d7bbf1bdeb5ed6"
+    "manifest_sha256": "f2a9d859509461c2041b6ca3a1cf0017b2b48e6f94683c2b42143a6c27ae8ab6"
   },
   "evidence": {
-    "artifact_count": 70,
+    "artifact_count": 64,
     "failed_count": 0,
     "failure_count": 0,
     "max_age_seconds": 14400,
-    "scenario_count": 11,
-    "verified_count": 11
+    "scenario_count": 10,
+    "verified_count": 10
   },
   "scenarios": [
     {
@@ -580,99 +580,6 @@
         {
           "path": "multisource-stacking/stacking-replay.n4a.json",
           "proof_kind": "json_semantic_presence"
-        }
-      ]
-    },
-    {
-      "artifact_count": 6,
-      "evidence_level": "strict",
-      "expected_artifacts": [
-        "legacy-converter/converted-workspace.n4a.json",
-        "legacy-converter/predictions.rt_result.json",
-        "legacy-converter/python-open-pipeline.json",
-        "legacy-converter/python-rerun-pipeline.json",
-        "legacy-converter/web-results-panels.json",
-        "legacy-converter/web-results.png"
-      ],
-      "failure_count": 0,
-      "id": "e2e-converter-legacy-save-predictions-web",
-      "languages": [
-        "python",
-        "javascript_wasm",
-        "web"
-      ],
-      "repos": [
-        "nirs4all-tools",
-        "nirs4all",
-        "nirs4all-web",
-        "nirs4all-ui"
-      ],
-      "status": "ready",
-      "strict_parity_checks": 1,
-      "strictness_gaps": 0,
-      "tags": [
-        "workspace_save",
-        "predictions",
-        "web_results",
-        "pipeline",
-        "parity"
-      ],
-      "title": "Legacy save conversion, prediction lowering, and Web results rendering",
-      "v1_refactor_summary": {
-        "contract": 0,
-        "contract_phases": [],
-        "gap": 0,
-        "gap_phases": [],
-        "non_gap": 4,
-        "not_applicable": 2,
-        "not_applicable_phases": [
-          "papers_export",
-          "repository_forced_best_refit"
-        ],
-        "strict": 4,
-        "strict_phases": [
-          "python_open_pipeline",
-          "python_rerun_pipeline",
-          "python_parity",
-          "wasm_web_reuse"
-        ],
-        "total": 6
-      },
-      "verification_status": "verified",
-      "verified_artifacts": [
-        {
-          "path": "legacy-converter/converted-workspace.n4a.json",
-          "proof_kind": "required_json_fields",
-          "proof_sha256": "391d5c5d1dd2f6857fccfac140b6fb0e8c38687a2feea200c7fe6fffd57cfc35",
-          "requirement_count": 6
-        },
-        {
-          "path": "legacy-converter/predictions.rt_result.json",
-          "proof_kind": "required_json_fields",
-          "proof_sha256": "9b6dba67437c3461a67aa16b78ed4ecfcf0ca414c875b0000f50a2f26d3202e1",
-          "requirement_count": 5
-        },
-        {
-          "path": "legacy-converter/python-open-pipeline.json",
-          "proof_kind": "required_json_fields",
-          "proof_sha256": "d1dbc2fe8efb78116d217072553e392850cf620d19215c8b2692720dce823020",
-          "requirement_count": 44
-        },
-        {
-          "path": "legacy-converter/python-rerun-pipeline.json",
-          "proof_kind": "required_json_fields",
-          "proof_sha256": "aa233f6f6649140fe051c49c0c6f21d381134ed3cb5bdbdf62376f3436af9b3d",
-          "requirement_count": 10
-        },
-        {
-          "path": "legacy-converter/web-results-panels.json",
-          "proof_kind": "required_json_fields",
-          "proof_sha256": "f6277cee3dc2f98eb96dfa32bc4263089084cdbc2e1fe0424b042b0be6ce5700",
-          "requirement_count": 4
-        },
-        {
-          "path": "legacy-converter/web-results.png",
-          "proof_kind": "presence"
         }
       ]
     },

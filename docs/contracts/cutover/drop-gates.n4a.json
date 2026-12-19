@@ -47,7 +47,7 @@
         "nirs4all.api.run.run defaults allow_fallback to false",
         "legacy fallback and legacy-refit export are reachable only through named opt-ins",
         "coverage_meter fallback is zero",
-        "Studio/Web/tools/cluster/providers RC heads contain the cutover source markers used for V1 accounting"
+        "Studio/Web/cluster/providers RC heads contain the cutover source markers used for V1 accounting"
       ]
     },
     {
@@ -220,23 +220,6 @@
       "evidence": [
         "shared contract artifacts validate against the sibling dag-ml RC tip",
         "registry-backed model-input validation still passes"
-      ]
-    },
-    {
-      "id": "migration_tool_smoke",
-      "title": "Standalone migration toolbox smoke",
-      "lane": "LOCK-MIG/L18",
-      "required": true,
-      "cwd": "_worktrees/RC-v1-tools",
-      "command": [
-        "bash",
-        "-lc",
-        "PYTHONPATH=src /home/delete/.local/bin/pytest tests -q && python3 -m compileall -q src tests && ruff check src tests"
-      ],
-      "evidence": [
-        "legacy artifacts are never migrated in place",
-        "strict conversions refuse unsafe legacy data before output",
-        "best-effort conversions preserve opaque payloads with checksums"
       ]
     },
     {

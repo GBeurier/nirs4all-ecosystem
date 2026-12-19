@@ -300,20 +300,6 @@
       "local_gate_policy": "static-site validation/build smoke when org publication content or release claims change."
     },
     {
-      "id": "nirs4all.tools.migration",
-      "display_name": "nirs4all-tools migration/support toolkit",
-      "ecosystem": "python_cli",
-      "distribution": "nirs4all-tools",
-      "namespace": "nirs4all_tools",
-      "repo_path": "nirs4all-tools",
-      "lock_relation": "outside_aggregation_lock",
-      "lock_member_key": null,
-      "required_for_nirs4all_v1": false,
-      "release_batch_role": "migration_tooling",
-      "proof_boundary": "Public support/migration surface; not a runtime dependency of the aggregation lock.",
-      "local_gate_policy": "legacy migration converter fixtures, dry-run/verify-only, and golden preservation tests."
-    },
-    {
       "id": "nirs4all.cluster.product",
       "display_name": "nirs4all-cluster client/server/worker product",
       "ecosystem": "service_python",

@@ -44,6 +44,5 @@ def test_full_suite_routes_keep_uninstrumented_owners_visible(tmp_path):
                     "--output", path], check=True)
     routes = json.loads(path.read_text())
     assert "papers.readers-check" in routes["nirs4all-papers"]["owner-gates"]
-    assert routes["nirs4all-tools"]["pytest:tools"] == ["tools.python-wheel"]
     assert routes["nirs4all-io"]["cargo:nirs4all-io-cli"] == ["io.native-cli"]
-    assert len(routes) == 27
+    assert len(routes) == 26

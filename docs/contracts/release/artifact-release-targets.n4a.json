@@ -173,9 +173,6 @@
     "sdk.python-wheel": [
       {"packageId": "nirs4all", "registry": "pypi", "name": "nirs4all"}
     ],
-    "tools.python-wheel": [
-      {"packageId": "nirs4all-tools", "registry": "pypi", "name": "nirs4all-tools"}
-    ],
     "ui.demo": [
       {"packageId": "nirs4all-ui", "registry": "pages", "name": "nirs4all-ui"}
     ],

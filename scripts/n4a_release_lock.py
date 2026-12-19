@@ -48,7 +48,6 @@ PRODUCT_TRAIN_COMPONENT_KEYS = {
     "providers",
     "python",
     "studio",
-    "tools",
     "ui",
     "web",
 }

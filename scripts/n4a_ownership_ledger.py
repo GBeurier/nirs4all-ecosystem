@@ -21,7 +21,7 @@ LEDGER_SCHEMA = "n4a.ownership-ledger/v1"
 HANDOFF_SCHEMA = "n4a.ownership-handoff/v1"
 LANE_IDS = set("ABCDEFGH")
 ARTIFACT_CLASSES = {"contracts", "schemas", "goldens"}
-EXCLUDED_REPOSITORIES = {"nirs4all-lite", "nirs4all-drafts", "nirs4all-lab"}
+EXCLUDED_REPOSITORIES = {"nirs4all-lite", "nirs4all-drafts", "nirs4all-lab", "nirs4all-tools"}
 FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
 SHA256 = re.compile(r"^sha256:[0-9a-f]{64}$")
 
@@ -212,7 +212,7 @@ def validate_ledger(path: Path = DEFAULT_LEDGER) -> dict[str, Any]:
     _require(scope["exhaustive"] is True, "scope.exhaustive must be true")
     _strings(scope["repository_sources"], "scope.repository_sources")
     excluded = _object(scope["excluded_repositories"], "scope.excluded_repositories")
-    _require(set(excluded) == EXCLUDED_REPOSITORIES, "scope exclusions must name retired/private repositories")
+    _require(set(excluded) == EXCLUDED_REPOSITORIES, "scope exclusions must name retired, archived or private repositories")
     for repository, reason in excluded.items():
         _string(reason, f"scope.excluded_repositories.{repository}")
     declared_scope = set(_strings(scope["repository_keys"], "scope.repository_keys"))

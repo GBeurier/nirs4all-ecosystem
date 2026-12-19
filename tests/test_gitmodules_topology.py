@@ -30,7 +30,6 @@ PUBLIC_SUBMODULES = {
     "nirs4all-r",
     "nirs4all-repository",
     "nirs4all-studio",
-    "nirs4all-tools",
     "nirs4all-ui",
     "nirs4all-web",
 }

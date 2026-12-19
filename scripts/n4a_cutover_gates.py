@@ -458,15 +458,6 @@ def check_post_w2j_state(workspace_root: Path) -> dict[str, Any]:
             },
         ),
         (
-            "tools",
-            workspace_root / "_worktrees" / "RC-v1-tools",
-            "rc/v1-full-refactor",
-            {
-                "README.md": ["no-in-place", "native-results-v1", "unsupported-report.json"],
-                "src/nirs4all_tools/commands.py": ["legacy {inspect,migrate,verify}", "strict", "native-results-v1"],
-            },
-        ),
-        (
             "cluster",
             workspace_root / "_worktrees" / "RC-v1-cluster",
             "rc/v1-full-refactor",

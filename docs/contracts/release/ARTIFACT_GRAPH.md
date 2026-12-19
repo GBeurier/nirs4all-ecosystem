@@ -22,7 +22,7 @@ The **Ecosystem artifact graph** workflow uploads the plan. Use repository scope
 | Review | Resolve an admission constraint, such as an incompatible version series or a separately maintained lock, before substitution. |
 | Observe | Refresh Cockpit after applicable publications have been verified through the public channel. |
 
-Candidate builds wait for their candidate material inputs. Qualification separately resolves the affected runtime closure. A packed site or installer declares the dependencies it actually embeds. The planner will not substitute a runtime dependency inside already assembled bytes. Optional integrations have named qualification gates. For example, SDK and Tools can be installed and tested together for workspace migration after each required artifact exists.
+Candidate builds wait for their candidate material inputs. Qualification separately resolves the affected runtime closure. A packed site or installer declares the dependencies it actually embeds. The planner will not substitute a runtime dependency inside already assembled bytes. Optional integrations have named qualification gates. For example, Papers' optional readers are installed and tested with the Core and SDK wheels after each required artifact exists.
 
 | Starting change | Selected outcomes |
 | --- | --- |
@@ -142,25 +142,24 @@ admission. They do not constitute a successful test run. The native CLI
 routes run the selected Cargo package tests under the conditions above.
 
 **Test impact coverage** produces the complete artifact-to-suite inventory
-daily at 04:35 Europe/Paris. For the Tools Python profile it also runs the
-owner suite with pytest-cov test contexts and publishes a line-to-test graph
-bound to the Git revision, Python environment, OS and architecture. On a Tools
-change the weekday workflow tries the graph for the exact base. A measured
-change inside a function can select individual pytest node IDs. Tests without
-attributable source coverage accompany every narrow selection. Missing
-evidence, changes to test files, fixtures, package metadata or shared
-initialization, and unmatched environments run the full suite and refresh the
-graph. The receipt lists the actual selection and the reason. Each daily full
-run exercises tests outside recent fast selections.
+daily at 04:35 Europe/Paris. No Python owner currently publishes a
+line-to-test graph, so every Python surface keeps its owner gates.
 
-The collector also runs during implementation in a clean owner checkout with
-its test dependencies installed. Store outputs outside the checkout.
+The pytest collector `scripts/n4a_test_impact.py` can still run during
+implementation in a clean Python owner checkout with its test dependencies
+and `pytest-cov` installed. It binds a line-to-test graph to the Git revision,
+Python environment, OS and architecture. A measured change inside a function
+can select individual pytest node IDs; tests without attributable source
+coverage accompany every narrow selection. Missing evidence, changes to test
+files, fixtures, package metadata or shared initialization, and unmatched
+environments select the full suite. The receipt lists the actual selection and
+the reason. Store outputs outside the checkout.
 
 ```sh
-python scripts/n4a_test_impact.py measure --checkout ../nirs4all-tools \
-  --graph /tmp/tools-coverage.json --receipt /tmp/tools-full.json
-python scripts/n4a_test_impact.py run --checkout ../nirs4all-tools --base "$BASE_SHA" \
-  --graph /tmp/tools-coverage.json --receipt /tmp/tools-affected.json
+python scripts/n4a_test_impact.py measure --checkout ../<python-owner> \
+  --graph /tmp/owner-coverage.json --receipt /tmp/owner-full.json
+python scripts/n4a_test_impact.py run --checkout ../<python-owner> --base "$BASE_SHA" \
+  --graph /tmp/owner-coverage.json --receipt /tmp/owner-affected.json
 ```
 
 The daily run also inventories Rust library and integration test targets from

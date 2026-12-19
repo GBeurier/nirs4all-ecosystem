@@ -102,8 +102,6 @@ def test_routes(artifacts, ids):
         repo = artifact["repository"]
         if key.endswith(".native-cli"):
             suite = "cargo:" + Path(artifact["evidence"][0]).parent.name
-        elif key == "tools.python-wheel":
-            suite = "pytest:tools"
         else:
             suite = "owner-gates"
         routes.setdefault(repo, {}).setdefault(suite, []).append(key)

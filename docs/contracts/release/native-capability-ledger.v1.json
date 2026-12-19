@@ -46,7 +46,7 @@
       },
       "surface_matrix": {
         "path": "docs/contracts/release/public-v1-surface-matrix.n4a.json",
-        "canonical_json_sha256": "sha256:8b3172374f3beb49c07dc536af89ac7ff61ce3e1a693771c377415a7fcbf7272"
+        "canonical_json_sha256": "sha256:9e6b8c41574b8d09acf4da1dc13f0e41a69a1c8219b4036e1490bb2e77bce728"
       }
     }
   },

@@ -190,25 +190,6 @@
       "next_owner_action": "Keep typecheck, runtime tests, build, single-file build, and served smoke in strict cutover validation."
     },
     {
-      "id": "L18-MIGRATION-TOOLS",
-      "title": "Standalone toolbox can lower or preserve legacy outputs safely",
-      "lane": "LOCK-MIG/L18",
-      "owner_repo": "nirs4all-tools",
-      "status": "ready",
-      "required_for_cutover": true,
-      "primary_gate_id": "migration_tool_smoke",
-      "gate_ids": [
-        "migration_tool_smoke"
-      ],
-      "expected_evidence": [
-        "legacy artifacts are never migrated in place",
-        "strict conversions refuse unsafe data before output",
-        "native result sidecars are either semantically lowered or preserved with checksums"
-      ],
-      "missing_contract": "No remaining blocker for the W59 metadata preview/refusal contract. Native prediction arrays remain preserved in the source predictions.parquet until a future sidecar lowering slice.",
-      "next_owner_action": "Keep strict native-results preflight and CLI migrate/verify smoke green; extend to array sidecars only after the workspace grouping contract is fixed."
-    },
-    {
       "id": "LOCK-REL-001",
       "title": "Aggregation release lock matches member contract artifacts",
       "lane": "LOCK-REL/L3",

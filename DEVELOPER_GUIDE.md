@@ -49,7 +49,6 @@ some callers await migration.
 | `nirs4all-providers` | Optional Python Datasets/Repository clients; mirrors neutral provider contracts. Never a dependency of Core/IO/DAG runtimes. |
 | `nirs4all-cluster` | Distributed campaigns, submission, scheduling, workers, transport and operational persistence; delegates scientific execution. |
 | `nirs4all-access` (nested at `nirs4all-cluster/packages/nirs4all-access/`) | Independent stdlib-only project-token verification leaf; no Cluster dependency. Cluster requires Access; Datasets/Repository service extras are optional and need no Cluster. |
-| `nirs4all-tools` | Explicit migration/conversion utilities, outside production runtime paths. |
 | `nirs4all-benchmarks` | Benchmark ingestion, score ledgers, comparisons and residuals; no fitted-model store or replacement scientific engine. |
 | `nirs4all-aom`, `nirs4all-papers` | Paper companion/reference implementations; public manuscripts and reproducibility kits, respectively. |
 | `nirs4all-org`, `nirs4all-cockpit` | Public website; release/health reporting, respectively. Neither defines runtime capability. |
@@ -58,7 +57,9 @@ some callers await migration.
 Package names: Python `nirs4all` is the full SDK; Python `nirs4all-core` imports
 as `nirs4all_core` (also `n4a`); Core's npm package and Rust crate are `nirs4all`;
 the R product lives in `nirs4all-r`. `nirs4all-lite` is retired/audit-only, never
-a dependency or alias. Private `nirs4all-lab` and `nirs4all-drafts` are out of scope.
+a dependency or alias. `nirs4all-tools` was archived on 19 December 2026: the
+ecosystem does not convert legacy workspaces or bundles. Private `nirs4all-lab`
+and `nirs4all-drafts` are out of scope.
 
 ## Rules that prevent duplication and contract drift
 

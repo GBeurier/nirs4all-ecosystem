@@ -66,10 +66,6 @@
 	path = nirs4all-studio
 	url = https://github.com/GBeurier/nirs4all-studio.git
 	branch = main
-[submodule "nirs4all-tools"]
-	path = nirs4all-tools
-	url = https://github.com/GBeurier/nirs4all-tools.git
-	branch = main
 [submodule "nirs4all-ui"]
 	path = nirs4all-ui
 	url = https://github.com/GBeurier/nirs4all-ui.git
