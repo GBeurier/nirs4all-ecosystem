@@ -87,7 +87,9 @@ conformal,r,metrics,ordered,invalid_truth_ids
 conformal,r,metrics,ordered,passed
 conformal,r,metrics,permuted,invalid_truth_ids
 conformal,r,metrics,permuted,passed
+conformal,sdk,metrics,ordered,invalid_truth_ids
 conformal,sdk,metrics,ordered,passed
+conformal,sdk,metrics,permuted,invalid_truth_ids
 conformal,sdk,metrics,permuted,passed
 kennard_stone,js,validate,ks_snv_pls10,passed
 kennard_stone,js,validate,scaler_ks_pls3,passed

@@ -191,6 +191,21 @@ each tag (or GitHub release) on the tested commit only, then waits until every
 package of that member is on its registry before the next member. Rerunning it
 skips tags that already point at the tested commit and refuses any other.
 
+## Rebuild the Python 1.10.0 cohort
+
+Use [sdk-1.10.0.n4a.json](contracts/release/cohort/sdk-1.10.0.n4a.json)
+with the same published owners as 1.9.0. Only the SDK commit changes.
+
+```bash
+python3 scripts/n4a_cohort.py run \
+  --manifest docs/contracts/release/cohort/sdk-1.10.0.n4a.json
+```
+
+The [hosted pre-release rebuild](https://github.com/GBeurier/nirs4all-ecosystem/actions/runs/50481291989)
+used `--set sdk=e63a5bba088eade3ffff836125e85980ed30c125`. The published
+tag resolves to that same commit. All six gates passed with no requirement
+changes.
+
 ## Rebuild the Python 1.9.0 cohort
 
 Use [sdk-1.9.0.n4a.json](contracts/release/cohort/sdk-1.9.0.n4a.json)
