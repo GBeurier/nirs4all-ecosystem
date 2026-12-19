@@ -306,7 +306,7 @@ def test_pins_only_report_cannot_qualify_the_full_sdk_tier(tmp_path):
         assert gate in blockers
 
 
-@pytest.mark.parametrize(("sdk", "dag", "core"), [("1.8.0", "0.12.0", "0.9.0"), ("1.9.0", "0.12.1", "0.10.0")])
+@pytest.mark.parametrize(("sdk", "dag", "core"), [("1.8.0", "0.12.0", "0.9.0"), ("1.9.0", "0.12.1", "0.10.0"), ("1.10.0", "0.12.1", "0.10.0")])
 def test_sdk_cohort_selects_tagged_sources_and_checks_published_owners(sdk: str, dag: str, core: str) -> None:
     recipes, _ = cohort.load_recipes(cohort.DEFAULT_MEMBERS)
     manifest = cohort.load_manifest(ROOT / f"docs/contracts/release/cohort/sdk-{sdk}.n4a.json", [], recipes)

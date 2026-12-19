@@ -1,0 +1,27 @@
+{
+  "schema_version": "n4a.candidate-cohort/v1",
+  "cohort_id": "sdk-1.10.0",
+  "description": "Rebuild Python SDK 1.10.0 and DAG-ML 0.12.1 on Linux against the published CPU owners. The DAG source supplies the matching CLI. Installed cross-language checks run separately in Core and the SDKs.",
+  "python": "3.11",
+  "tier": "full",
+  "pin_alignment": "refuse",
+  "members": {
+    "methods": {
+      "ref": "published",
+      "version": "1.10.0",
+      "native_ref": "ab943c96f157cbc86898c147db8295d008375e61"
+    },
+    "formats": {"ref": "published", "version": "0.5.0"},
+    "dag_ml_data": {"ref": "published", "version": "0.3.1"},
+    "io": {"ref": "published", "version": "0.6.1"},
+    "dag_ml": {
+      "ref": "refs/tags/v0.12.1",
+      "expected_commit": "bc0d47011afd84d0e192b327548d5fa1e4e75c44"
+    },
+    "core": {"ref": "published", "version": "0.10.0"},
+    "sdk": {
+      "ref": "refs/tags/1.10.0",
+      "expected_commit": "a091207a3307d9cee70ad3924eebcf99f52c9011"
+    }
+  }
+}
