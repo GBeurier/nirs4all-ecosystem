@@ -203,7 +203,7 @@ python3 scripts/n4a_cohort.py run \
   --manifest docs/contracts/release/cohort/sdk-1.9.0.n4a.json
 ```
 
-Before the SDK tag is available, append `--set sdk=9e6575076535e764618d4bda899e1b9a8b0f9dfa`
+Before the SDK tag is available, append `--set sdk=43802cf91aaa6cb7df0166955bc5b914860db581`
 to build the exact release candidate. The separate installed-client
 checks in Core exercise split placement and validation selection.
 
