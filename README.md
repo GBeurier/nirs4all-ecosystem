@@ -6,8 +6,11 @@
 > own access rights). This repository only **references a specific commit** of
 > each; it does not contain their code.
 
-See the [18 December SDK snapshot](snapshots/SDK_2026-12-18.md) for the
-multimodal packages, tested operations and pending npm distribution.
+See the [19 December SDK snapshot](snapshots/SDK_2026-12-19.md) for the
+multimodal packages, split placement, workspace recovery and distribution
+status. The [operation matrix](snapshots/SDK_2026-12-19.csv) lists each
+checked case and expected refusal by client. The
+[previous snapshot](snapshots/SDK_2026-12-18.md) covers Python 1.8.
 
 ## Current owner cohort — November 2026
 

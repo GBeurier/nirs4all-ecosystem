@@ -203,9 +203,11 @@ python3 scripts/n4a_cohort.py run \
   --manifest docs/contracts/release/cohort/sdk-1.9.0.n4a.json
 ```
 
-Before the SDK tag is available, append `--set sdk=77381856cf09fcce3cdaa819db2626bdfaa71a66`
-to build the exact release candidate. The separate installed-client
-checks in Core exercise split placement and validation selection.
+The [hosted pre-release rebuild](https://github.com/GBeurier/nirs4all-ecosystem/actions/runs/50459138356)
+used `--set sdk=77381856cf09fcce3cdaa819db2626bdfaa71a66`. The published
+tag resolves to that same commit. All six gates passed with no requirement
+changes. The [installed client results](../snapshots/SDK_2026-12-19.md)
+cover split placement, model exchange, workspace recovery and mixed execution.
 
 ## Reproduce the Python 1.8.0 cohort
 
