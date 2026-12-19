@@ -21,7 +21,7 @@
     "core": {"ref": "published", "version": "0.10.0"},
     "sdk": {
       "ref": "refs/tags/1.10.0",
-      "expected_commit": "42bc757091f38511ce1c2aac01272343c8f3433c"
+      "expected_commit": "e63a5bba088eade3ffff836125e85980ed30c125"
     }
   }
 }
