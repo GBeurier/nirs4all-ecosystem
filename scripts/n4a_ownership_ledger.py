@@ -217,7 +217,7 @@ def validate_ledger(path: Path = DEFAULT_LEDGER) -> dict[str, Any]:
         _string(reason, f"scope.excluded_repositories.{repository}")
     declared_scope = set(_strings(scope["repository_keys"], "scope.repository_keys"))
     _require(
-        declared_scope == _required_repository_keys() | {"nirs4all-benchmarks", "nirs4all-repository"},
+        declared_scope == _required_repository_keys() | {"nirs4all-benchmarks", "nirs4all-recipes"},
         "ownership ledger repository scope differs from release surfaces, lock or work ledger",
     )
 

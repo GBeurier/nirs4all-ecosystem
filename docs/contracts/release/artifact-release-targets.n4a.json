@@ -165,10 +165,10 @@
       {"packageId": "nirs4all-r", "registry": "cran", "name": "nirs4all"}
     ],
     "repository.python-wheel": [
-      {"packageId": "nirs4all-repository", "registry": "pypi", "name": "nirs4all-repository"}
+      {"packageId": "nirs4all-recipes", "registry": "pypi", "name": "nirs4all-recipes"}
     ],
     "repository.site": [
-      {"packageId": "nirs4all-repository", "registry": "pages", "name": "nirs4all-repository"}
+      {"packageId": "nirs4all-recipes", "registry": "pages", "name": "nirs4all-recipes"}
     ],
     "sdk.python-wheel": [
       {"packageId": "nirs4all", "registry": "pypi", "name": "nirs4all"}

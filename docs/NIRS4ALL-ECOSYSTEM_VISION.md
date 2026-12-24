@@ -221,7 +221,7 @@ if they are explicitly tagged as Python-only.
 | `nirs4all-studio` | Desktop product: Python runtime + shared UI + Electron + backend + package management + Studio logic. | Reimplement `nirs4all` or scientific algorithms in the backend/frontend. | Functional and rich; must consume capabilities instead of maintaining divergent registries. |
 | `nirs4all-web` | Browser product: WASM runtime + shared UI + browser-specific data/runtime logic. | Claim parity for unsupported heavy Python/DL workflows. | Real browser client exists; full WASM parity remains bounded and must be declared. |
 | `nirs4all-datasets` | Citable dataset catalog and acquisition layer. | Bake benchmark tasks into datasets or rehost data against upstream terms. | Important for scientific proof; catalog/retrieval maturity must be tracked honestly. |
-| `nirs4all-repository` | Versioned repository of recipes/bundles. | Score or rank methods itself. | Complements benchmarks and runtimes. |
+| `nirs4all-recipes` | Versioned catalogue of recipes/bundles. | Score or rank methods itself. | Complements benchmarks and runtimes. |
 | `nirs4all-benchmarks` | Curated, reproducible benchmark and result browser. | Become a Kaggle-style external execution platform by default. | Prototype/static path exists; live meta-analysis is later. |
 | `nirs4all-cluster` | Trusted distributed execution prototype. | Production multi-tenant service without security/isolation investment. | Useful but not central to the multimodal MVP. |
 | `nirs4all-papers` | Public reproduction kits and paper artifacts. | Hold private drafts or unpublished sensitive data. | Supports citation and reproducibility. |

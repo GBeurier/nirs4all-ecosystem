@@ -34,7 +34,7 @@
       "nirs4all-org",
       "nirs4all-cluster",
       "nirs4all-benchmarks",
-      "nirs4all-repository"
+      "nirs4all-recipes"
     ]
   },
   "authority_sources": [
@@ -268,7 +268,7 @@
         "nirs4all-cockpit",
         "nirs4all-org",
         "nirs4all-benchmarks",
-        "nirs4all-repository"
+        "nirs4all-recipes"
       ]
     },
     {
@@ -292,7 +292,7 @@
         "nirs4all-cockpit",
         "nirs4all-org",
         "nirs4all-benchmarks",
-        "nirs4all-repository"
+        "nirs4all-recipes"
       ]
     }
   ],
@@ -843,9 +843,9 @@
       }
     },
     {
-      "key": "nirs4all-repository",
-      "repo_path": "nirs4all-repository",
-      "remote": "https://github.com/GBeurier/nirs4all-repository.git",
+      "key": "nirs4all-recipes",
+      "repo_path": "nirs4all-recipes",
+      "remote": "https://github.com/GBeurier/nirs4all-recipes.git",
       "lanes": [
         "G",
         "H"
@@ -858,7 +858,7 @@
         "github:GBeurier"
       ],
       "arbitration": {
-        "id": "repo.nirs4all-repository.lane-overlap",
+        "id": "repo.nirs4all-recipes.lane-overlap",
         "primary_lane": "G",
         "consulted_lanes": [
           "H"

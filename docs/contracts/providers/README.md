@@ -1,20 +1,20 @@
 # Providers — neutral service/content contracts
 
 **Lane:** RC-F (providers/contracts) · **Decision source:** `DEC-PROV-001` / `LOCK-PROV` (see `SW6_PROV_PLUGINS_spec.md`, `IMP_L14_PROVIDERS_IMPL_PLAN.md`).
-**Status:** contract freeze for the public provider read slice (datasets · repository). Publish/upload, benchmark arenas, and paper exports stay in their owning packages.
+**Status:** contract freeze for the public provider read slice (datasets · recipes). Publish/upload, benchmark arenas, and paper exports stay in their owning packages.
 The published Python client repo is `GBeurier/nirs4all-providers`; this directory remains the canonical neutral contract surface that client must conform to.
 
 ## Why this exists
 
 `nirs4all-providers` (the Python package) is **one client** of the provider surface, not the definition of
 it. If core or the non-Python language packages had to *depend on that Python package* to reach datasets
-or the pipeline repository, providers would be a Python-only dependency — which is impossible for R/WASM
+or the pipeline recipes, providers would be a Python-only dependency — which is impossible for R/WASM
 and undesirable for `nirs4all-core`. The RC control board records this explicitly:
 
 > Providers must become **neutral contract clients**, not a Python-only dependency for core/language packages.
 
 So the **source of truth is the contract, expressed as data**, not code. The read slice for datasets and
-repository is fundamentally a set of **static content artifacts** (an index, identity cards, per-file
+recipes is fundamentally a set of **static content artifacts** (an index, identity cards, per-file
 fetch manifests, descriptors, recipes) served over HTTPS/DOI and verified by SHA-256. None of that
 requires Python. This directory freezes those artifacts as JSON Schemas plus a provider-level descriptor
 so that **every language** (Python today; R, JS/WASM, Rust, MATLAB next) implements a *conformant thin
@@ -27,8 +27,8 @@ client* over the same bytes.
 | `provider_descriptor.v1.schema.json` | Language-neutral `{provider_id, version, health, capabilities}` a client emits | — (emitted by the client) | `provider_id` · `version()` · `health()` · `capabilities()` |
 | `dataset_card.v2.schema.json` | Dataset identity/metadata card (discovery surface) | `nirs4all-datasets` `datasets/<id>/card.json` (schema 2.0) | `DatasetProvider.card` · `list_datasets` |
 | `dataset_manifest.v2.schema.json` | Per-file SHA-256 **fetch** manifest (the fetcher contract) | `nirs4all-datasets` `datasets/<id>/manifest.json` (schema 2.0) | `DatasetProvider.get_dataset` / `retrieve_dataset` (byte acquisition) |
-| `repository_index.v1.schema.json` | Pipeline catalogue index (discovery + fetch) | `nirs4all-repository` `catalog/index.json` (schema 1) | `PipelineProvider.get_pipeline_list` |
-| `pipeline_descriptor.v1.schema.json` | Pipeline descriptor/card (served config) | `nirs4all-repository` `pipelines/<id>/descriptor.yaml` (schema 1) | `PipelineProvider.card` |
+| `recipes_index.v2.schema.json` | Pipeline catalogue index (discovery + fetch) | `nirs4all-recipes` `catalog/index.json` (schema 2) | `PipelineProvider.get_pipeline_list` |
+| `pipeline_descriptor.v1.schema.json` | Pipeline descriptor/card (served config) | `nirs4all-recipes` `pipelines/<id>/descriptor.yaml` (schema 1) | `PipelineProvider.card` |
 
 These schemas use a small, portable subset of JSON Schema 2020-12 (`type`, `enum`, `required`,
 `properties`, `items`, `additionalProperties`, `minimum`, `minItems`) with **no `$ref`/`anyOf`** across
@@ -57,7 +57,7 @@ Both read providers are **static-artifact + verify**, which is why they port cle
   `sha256`** before use. `versions.content` pins bytes; `canonical_hashes`/`row_counts` validate the
   materialized canonical Parquet. Tokens are needed only for `private`/`anonymized` tiers (header, never
   logged); `public` needs none.
-- **Repository:** read `index.json` (discovery, filter by `framework`/`task`/`tag`/`kind`/`trust`) → for a
+- **Recipes:** read `index.json` (discovery, filter by `framework`/`task`/`tag`/`kind`/`trust`) → for a
   chosen pipeline fetch `descriptor` + `recipe` by `url`, **verify `sha256`**. A recipe is *served config*;
   turning it into a runnable object (`to_nirs4all` / `to_dagml`) is a separate, language-specific step.
 
@@ -66,13 +66,13 @@ No provider read path originates an ecosystem write, and integrity is always con
 ## The R and WASM story (explicit)
 
 **Rule:** port the **schemas + a thin fetcher** over these neutral contracts. **Do not** reuse or bind
-the Python `nirs4all-providers` package, and **do not** re-implement datasets/repository logic.
+the Python `nirs4all-providers` package, and **do not** re-implement datasets/recipes logic.
 
 A conformant per-language provider read client is small:
 
 1. **Vendor the schemas** in this directory (byte-identical) and implement the subset validator, or trust
    the served artifacts and validate opportunistically.
-2. **Discovery:** GET `index.json` (repository) / read `card.json` (datasets); list/filter in-language.
+2. **Discovery:** GET `index.json` (recipes) / read `card.json` (datasets); list/filter in-language.
 3. **Fetch:** GET each artifact by URL/DOI, `sha256`-verify, cache locally.
 4. **Emit** a `provider_descriptor.v1` for health/capabilities so the surface is uniform across languages.
 5. Bridging a recipe or dataset to a runnable/loadable object is delegated to that language's existing
@@ -100,7 +100,7 @@ contract and file the gate — **never** to add a Python shim or make another pa
   schemas / the served artifacts), and may optionally use the Python client. Core exposes provider
   clients as *separate optional surfaces*, never as controllers (`DEC-CTRL-001`).
 - Each backing repo stays the single source of truth for its domain. This contract mirrors dataset and
-  repository artifacts only; `nirs4all-benchmarks` and `nirs4all-papers` keep their own public APIs
+  recipe artifacts only; `nirs4all-benchmarks` and `nirs4all-papers` keep their own public APIs
   instead of being provider facets here.
 - `nirs4all-drafts` / `nirs4all-lab` are private and out of scope.
 

@@ -45,10 +45,10 @@ some callers await migration.
 | `nirs4all-preflight` | Dataset qualification protocols and input/report contracts; reuses Methods kernels, DAG nested validation, IO/Formats/UI. |
 | `nirs4all-domains` | Dataset structure, population support and evaluation-limit protocols; reuses Methods/Preflight. Python is transport/batch glue. |
 | `nirs4all-datasets` | Curated catalog, dataset identity/metadata, acquisition, checksums and cache; delegates reading/assembly. |
-| `nirs4all-repository` | Versioned pipeline recipes/bundles, provenance, verification and publication/catalog contracts. |
-| `nirs4all-providers` | Optional Python Datasets/Repository clients; mirrors neutral provider contracts. Never a dependency of Core/IO/DAG runtimes. |
+| `nirs4all-recipes` | Versioned pipeline recipes/bundles, provenance, verification and publication/catalog contracts. Named `nirs4all-repository` before 0.3.0; `.gitmodules` keeps that name until the submodule is moved. |
+| `nirs4all-providers` | Optional Python Datasets/Recipes clients; mirrors neutral provider contracts. Never a dependency of Core/IO/DAG runtimes. |
 | `nirs4all-cluster` | Distributed campaigns, submission, scheduling, workers, transport and operational persistence; delegates scientific execution. |
-| `nirs4all-access` (nested at `nirs4all-cluster/packages/nirs4all-access/`) | Independent stdlib-only project-token verification leaf; no Cluster dependency. Cluster requires Access; Datasets/Repository service extras are optional and need no Cluster. |
+| `nirs4all-access` (nested at `nirs4all-cluster/packages/nirs4all-access/`) | Independent stdlib-only project-token verification leaf; no Cluster dependency. Cluster requires Access; Datasets/Recipes service extras are optional and need no Cluster. |
 | `nirs4all-benchmarks` | Benchmark ingestion, score ledgers, comparisons and residuals; no fitted-model store or replacement scientific engine. |
 | `nirs4all-aom`, `nirs4all-papers` | Paper companion/reference implementations; public manuscripts and reproducibility kits, respectively. |
 | `nirs4all-org`, `nirs4all-cockpit` | Public website; release/health reporting, respectively. Neither defines runtime capability. |

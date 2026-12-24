@@ -34,7 +34,7 @@ La roadmap parallele organise le chantier. Ce document organise l'architecture:
 | Nature | bibliotheque/aggregate portable | environnement d'execution cible |
 | Etat | quasi stateless, deterministic, inspectable | stateful: jobs, sessions, workers, caches, progress |
 | Role | expose les contrats, validations, capabilities, kernels portables, readers, dataset packages, bundle inspection | orchestre une execution concrete: run, predict, cancel, retry, export, environment, permissions |
-| Dependances | depend des briques bas niveau: `dag-ml`, `dag-ml-data`, `formats`, `io`, `methods`; expose des clients providers optionnels comme `datasets`, `repository`, `benchmarks`, `papers`, `cluster` | depend de `core` + host controllers + storage + app constraints |
+| Dependances | depend des briques bas niveau: `dag-ml`, `dag-ml-data`, `formats`, `io`, `methods`; expose des clients providers optionnels comme `datasets`, `recipes`, `benchmarks`, `papers`, `cluster` | depend de `core` + host controllers + storage + app constraints |
 | Politique | "voici ce qui existe et ce qui est portable" | "voici ce qui peut etre execute ici, maintenant, avec ces ressources" |
 | Execution ML | aucune execution de job; inspect/validate/compile/capability seulement | execution complete du target: Python rich, WASM subset, CLI automation, service local |
 | UI/app | aucune connaissance Studio/Web | contrat consomme par Studio/Web/CLI |
@@ -235,7 +235,7 @@ flowchart TB
 
   subgraph PROVIDERS["Ecosystem providers and plugins"]
     DS["nirs4all-datasets\nreference dataset provider\nlist/get/card"]
-    REPO["nirs4all-repository\npreset pipeline provider\nlist/get pipeline"]
+    REPO["nirs4all-recipes\npreset pipeline provider\nlist/get pipeline"]
     BENCH["nirs4all-benchmarks\nArena provider + local queue\nlist/get pipeline, run/evaluate"]
     PAPERS["nirs4all-papers\nreproducible paper exporter\nmethods bibliography + static replay"]
   end
@@ -303,7 +303,7 @@ flowchart TB
 flowchart LR
   LOW["Low-level owners\nformats, io, methods, dag-ml-data, dag-ml"]
   CORE["Core aggregate\nre-export + conformance + capabilities + plugin client contracts"]
-  PROVIDER["Providers/plugins\ndatasets, repository, benchmarks, papers"]
+  PROVIDER["Providers/plugins\ndatasets, recipes, benchmarks, papers"]
   RUNTIME["Runtimes\nexecution policies + lifecycle"]
   CLUSTER["Cluster\nclient/server/workers"]
   PRODUCT["Products\nStudio, Web, CLI UX"]
@@ -325,7 +325,7 @@ Policy:
 - Downstream ne corrige pas upstream localement sans PR upstream.
 - `core` ne contient pas de logique metier nouvelle.
 - `runtime` peut ajouter policies d'execution, mais pas redefinir les schemas.
-- Les providers/plugins (`datasets`, `repository`, `benchmarks`, `papers`) ont
+- Les providers/plugins (`datasets`, `recipes`, `benchmarks`, `papers`) ont
   leurs propres APIs et peuvent etre consommes par core/runtimes/UI, mais ils ne
   deviennent pas les owners de l'execution scientifique de base.
 - `drafts` et `lab` sont hors scope architecture publique: ils restent prives,
@@ -356,7 +356,7 @@ Cette table distingue trois choses souvent melangees:
 | `nirs4all-ui` | nouveau package UI partage | npm React package | composants purs, sans appels runtime |
 | `nirs4all-studio` | produit desktop/workbench | Electron installers, backend, frontend build | assemble runtime-python + UI + workflows |
 | `nirs4all-web` | produit browser/WASM | static site, single-file build, WASM assets | assemble runtime-wasm + UI + browser storage |
-| `nirs4all-repository` | provider de presets/pipelines | static index/site, client package, futur service `list/get pipeline` | source officielle de recettes; pas d'upload communautaire maintenant |
+| `nirs4all-recipes` | provider de presets/pipelines | static index/site, client package, futur service `list/get pipeline` | source officielle de recettes; pas d'upload communautaire maintenant |
 | `nirs4all-benchmarks` | Arena: provider + evaluateur local/live | static site, local service, queue/evaluation store | peut aussi exposer `get pipeline`; ecriture de resultats deconnectee du reste |
 | `nirs4all-papers` | plugin d'export reproductible | publisher CLI, static paper pages, reproducibility kits | feature potentielle core/UI; utilise docs/catalogue `methods` |
 | `nirs4all-drafts` | hors scope prive | aucun livrable ecosysteme | repo personnel pour ecriture/review; ne pas modeliser |
@@ -393,7 +393,7 @@ flowchart TB
 
   subgraph PLUGINS["Providers/plugins"]
     DATASETS["datasets"]
-    REPOSITORY["repository"]
+    REPOSITORY["recipes"]
     BENCH["benchmarks"]
     AOM["aom"]
     PAPERS["papers"]
@@ -612,8 +612,8 @@ classDiagram
 | Execution host | `nirs4all-runtime-*` | Studio, Web, CLI | new schemas, parsers |
 | Shared UI components | `nirs4all-ui` | Studio, Web | backend calls, storage, ML |
 | Reference dataset provider | `nirs4all-datasets` | core, IO, benchmarks, Studio/Web | benchmark task definition, parser logic |
-| Pipeline preset provider | `nirs4all-repository` | core, Studio/Web, benchmarks, CLI | execution, ranking, open upload now |
-| Arena/local benchmark queue | `nirs4all-benchmarks` | users, repository readers, datasets, runtimes | writing back into repository/ecosystem by default |
+| Pipeline preset provider | `nirs4all-recipes` | core, Studio/Web, benchmarks, CLI | execution, ranking, open upload now |
+| Arena/local benchmark queue | `nirs4all-benchmarks` | users, recipes readers, datasets, runtimes | writing back into recipes/ecosystem by default |
 | Reproducible paper export | `nirs4all-papers` | core optional feature, UI optional, papers site | private drafts/lab work |
 | Distributed scheduling | `nirs4all-cluster` | runtime-python, Studio, CLI, core client | replacing `dag-ml`, parser/kernel ownership |
 | Standalone support/migration tools | `nirs4all-tools` | users, Studio support flow, release/support teams | runtime execution, long-lived legacy readers in V1 runtime |
@@ -643,7 +643,7 @@ flowchart TB
     S11["nirs4all-ui"]
     S12["nirs4all-studio"]
     S13["nirs4all-web"]
-    S14["nirs4all-repository"]
+    S14["nirs4all-recipes"]
     S15["nirs4all-benchmarks"]
     S16["nirs4all-papers"]
     S17["nirs4all-cluster"]
@@ -741,10 +741,10 @@ flowchart TB
 | Aggregate core | `nirs4all-core` | language users wanting portable stack | one entry point for portable primitives |
 | Full language library | `nirs4all` Python | Python scientists and Studio backend | rich API and controllers |
 | Runtime packages | `nirs4all-runtime-python`, `nirs4all-runtime-wasm`, `nirs4all-runtime-cli` | apps/products | execution host contract |
-| Provider/plugin clients | datasets, repository, benchmarks, papers, cluster client | optional extras or core plugins | fetch/list/export/submit surfaces around the core |
+| Provider/plugin clients | datasets, recipes, benchmarks, papers, cluster client | optional extras or core plugins | fetch/list/export/submit surfaces around the core |
 | UI package | `nirs4all-ui` | Studio/Web | shared visual components |
 | Product apps | Studio, Web | end users | complete workflows |
-| Public provider sites | datasets, repository, benchmarks, papers | users/reviewers | browsable catalogs and reproducibility assets |
+| Public provider sites | datasets, recipes, benchmarks, papers | users/reviewers | browsable catalogs and reproducibility assets |
 
 ## 4bis. Provider and plugin contracts
 
@@ -756,8 +756,8 @@ optional ecosystem providers with stable client surfaces.
 | Provider/plugin | Minimal core-facing interface | Writes to ecosystem? | Runtime/UI relationship |
 |---|---|---:|---|
 | `nirs4all-datasets` | `list_datasets`, `card`, `get_dataset`, `to_dataset_package` | no, except its own catalog | feeds `nirs4all-io`; UI can browse cards |
-| `nirs4all-repository` | `list_pipelines`, `get_pipeline`, `get_bundle`, `verify` | no user upload now; future curated upload possible | Studio/Web can browse presets |
-| `nirs4all-benchmarks` | `list_pipelines`, `get_pipeline`, `queue_evaluation`, `leaderboard`, `get_results` | writes only to benchmark store | local service/live Arena; can consume repository and datasets |
+| `nirs4all-recipes` | `list_pipelines`, `get_pipeline`, `get_bundle`, `verify` | no user upload now; future curated upload possible | Studio/Web can browse presets |
+| `nirs4all-benchmarks` | `list_pipelines`, `get_pipeline`, `queue_evaluation`, `leaderboard`, `get_results` | writes only to benchmark store | local service/live Arena; can consume recipes and datasets |
 | `nirs4all-papers` | `inspect_bundle`, `methods_report`, `build_repro_page`, `export_sidecars` | writes paper export artifacts only | potential core feature and UI panel |
 | `nirs4all-cluster` | `register`, `submit`, `status`, `cancel`, `artifacts`, `worker_capabilities` | writes only to cluster state/object store | runtime deployment for Studio/CLI/Python |
 
@@ -823,7 +823,7 @@ classDiagram
 flowchart LR
   CORE["core client APIs"]
   DATASETS["datasets catalog"]
-  REPO["repository preset catalog"]
+  REPO["recipes preset catalog"]
   BENCH["benchmarks store"]
   PAPERS["papers export dir/site"]
   CLUSTER["cluster state/object store"]
@@ -846,7 +846,7 @@ Policy:
 - The provider interfaces in this document are target adapters. They must wrap
   the real repo APIs instead of assuming class names such as `PipelineProvider`
   or `BenchmarkProvider` already exist.
-- `repository` is the official preset source. It serves `list/get pipeline`.
+- `recipes` is the official preset source. It serves `list/get pipeline`.
   Upload is a future curated capability, not current baseline.
 - `benchmarks` can also expose `get pipeline`, because it owns benchmarked
   pipeline identities, but its result writes remain in the Arena store.
@@ -920,7 +920,7 @@ It executes:
 | Native portable numerical kernels | `nirs4all-methods` |
 | App lifecycle, HTTP, Electron, browser storage | runtime/product |
 | Benchmark/result catalog writes | `nirs4all-benchmarks` |
-| Preset pipeline catalog writes | `nirs4all-repository` |
+| Preset pipeline catalog writes | `nirs4all-recipes` |
 
 ### 4ter.3 Controller vs runtime vs core
 
@@ -1100,7 +1100,7 @@ Likely easy-to-miss non-controller surfaces:
 - data providers;
 - artifact stores;
 - prediction-cache stores;
-- provider/plugin clients (`datasets`, `repository`, `benchmarks`, `papers`);
+- provider/plugin clients (`datasets`, `recipes`, `benchmarks`, `papers`);
 - cluster client/server/worker protocol;
 - UI components.
 
@@ -1524,11 +1524,11 @@ Policy:
 sequenceDiagram
   participant App as Studio/Web/CLI/Python
   participant Core as core pipeline client
-  participant Repo as nirs4all-repository
+  participant Repo as nirs4all-recipes
   participant Bench as nirs4all-benchmarks
   participant Runtime as selected runtime
 
-  App->>Core: list_pipelines(source=repository)
+  App->>Core: list_pipelines(source=recipes)
   Core->>Repo: list/get pipeline index
   Repo-->>Core: verified recipe or bundle
   App->>Core: optionally list_pipelines(source=benchmarks)
@@ -1540,11 +1540,11 @@ sequenceDiagram
 
 Policy:
 
-- `repository` is the official preset provider.
+- `recipes` is the official preset provider.
 - `benchmarks` can also expose pipeline identities and recipes, especially the
   ones used in Arena runs.
 - Neither provider executes the pipeline through core. Runtime does that.
-- Upload to repository is not baseline; future curation can add it.
+- Upload to recipes is not baseline; future curation can add it.
 
 ### 6.9 Benchmark local queue workflow
 
@@ -1552,7 +1552,7 @@ Policy:
 sequenceDiagram
   participant User
   participant Bench as nirs4all-benchmarks local service
-  participant Repo as repository provider
+  participant Repo as recipes provider
   participant DS as datasets provider
   participant RT as runtime-python or cluster
   participant Store as Arena store
@@ -1570,7 +1570,7 @@ Policy:
 
 - Benchmark writes are disconnected from the rest of the ecosystem by default.
 - Arena results may be published/exported deliberately, but not silently written
-  back to repository or datasets.
+  back to recipes or datasets.
 - The local queue can target local runtime-python first, then cluster when
   distributed execution is desired.
 
@@ -1724,7 +1724,7 @@ flowchart LR
   UI["nirs4all-ui"] --> STU
   UI --> WEB
   CORE --> DSCLIENT["datasets provider client"]
-  CORE --> REPOCLIENT["repository pipeline client"]
+  CORE --> REPOCLIENT["recipes pipeline client"]
   CORE --> BENCHCLIENT["benchmarks/Arena client"]
   CORE --> PAPERCLIENT["papers export client"]
   CORE --> CLUCLIENT["cluster client"]
@@ -1807,7 +1807,7 @@ erDiagram
 | `nirs4all-ui` | React components/types | npm package, docs/story examples if useful |
 | `nirs4all-studio` | React/FastAPI/Electron | Electron installers, backend package, web build if applicable |
 | `nirs4all-web` | standalone browser app | static web build, single-file build, WASM assets |
-| `nirs4all-repository` | preset pipeline descriptors, index, cards | static site/index, client package, future service surface for `list/get pipeline`; upload later only if curated |
+| `nirs4all-recipes` | preset pipeline descriptors, index, cards | static site/index, client package, future service surface for `list/get pipeline`; upload later only if curated |
 | `nirs4all-benchmarks` | Arena store/schema/local service, queued evaluations | static benchmark site, local/live service, leaderboard/results exports, optional `get pipeline` provider |
 | `nirs4all-papers` | reproduction-document publisher | `n4a-papers` CLI/package, static paper pages, sidecars, paper-export plugin surface |
 | `nirs4all-drafts` | private drafts | out of scope; no ecosystem release |
@@ -2068,7 +2068,7 @@ flowchart LR
 flowchart TB
   DATASETS["datasets provider\nget reference data"]
   IO["io\nassemble package"]
-  REPO["repository provider\nget preset"]
+  REPO["recipes provider\nget preset"]
   BENCH["benchmarks\nqueue/evaluate"]
   CLUSTER["cluster\nschedule distributed execution"]
   PAPERS["papers\nexport reproducible page"]
@@ -2084,7 +2084,7 @@ flowchart TB
 ```
 
 Important: this graph is compositional, not a mandatory pipeline. `benchmarks`
-does not write back into `repository` by default. `papers` is an explicit export
+does not write back into `recipes` by default. `papers` is an explicit export
 feature, not the public face of drafts/lab.
 
 ## 12. Policies by boundary
@@ -2104,8 +2104,8 @@ feature, not the public face of drafts/lab.
 | `nirs4all-ui` | React, UI libs, shared display types | runtime implementations |
 | Studio/Web | runtime clients, UI | low-level private internals |
 | `nirs4all-datasets` | acquisition core, optional IO/nirs4all extras | benchmark task ownership, preset storage |
-| `nirs4all-repository` | schema/static index/client deps | training/ranking, dataset hosting, open upload by default |
-| `nirs4all-benchmarks` | repository/datasets clients, runtime or cluster adapters | mutating repository/datasets/core state implicitly |
+| `nirs4all-recipes` | schema/static index/client deps | training/ranking, dataset hosting, open upload by default |
+| `nirs4all-benchmarks` | recipes/datasets clients, runtime or cluster adapters | mutating recipes/datasets/core state implicitly |
 | `nirs4all-papers` | methods docs/catalog, optional UI assets, bundle inspection | private drafts, lab notebooks, hidden data |
 | `nirs4all-cluster` | runtime client/server deps, nirs4all runner subprocess | parsers/kernels, `dag-ml` semantics reimplementation |
 | `nirs4all-drafts` | private-only material | ecosystem imports/contracts |
@@ -2219,8 +2219,8 @@ operational arbitration queue, with options and recommended defaults, is in
 | `DQ-006` | What is the first public multimodal proof ? | choose one data-real case early | design needs real identities/leakage pressure |
 | `DQ-007` | Bundle format change timing ? | last, after current contracts pass | matches existing migration constraint |
 | `DQ-008` | How strict is Web parity ? | inspect/validate broadly, execute subset | avoids overclaiming WASM |
-| `DQ-009` | Should core ship provider clients for datasets/repository/benchmarks/papers/cluster by default or extras ? | extras initially, stable interfaces in core | avoid bloated base installs while keeping one contract |
-| `DQ-010` | What is the write policy for repository uploads ? | no public upload baseline; curated future only | repository is provider of official presets now |
+| `DQ-009` | Should core ship provider clients for datasets/recipes/benchmarks/papers/cluster by default or extras ? | extras initially, stable interfaces in core | avoid bloated base installs while keeping one contract |
+| `DQ-010` | What is the write policy for recipes uploads ? | no public upload baseline; curated future only | recipes is provider of official presets now |
 | `DQ-011` | Should benchmarks expose `get_pipeline` as a provider ? | yes, read-only from Arena identities | useful for reproduced benchmark pipelines |
 | `DQ-012` | Should core expose the cluster client ? | yes as optional extra | apps should not reimplement submit/status/artifact plumbing |
 | `DQ-013` | Are `drafts` and `lab` in scope ? | no | private personal repos; only sanitized outputs enter public owners |

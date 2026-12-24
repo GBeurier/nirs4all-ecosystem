@@ -52,7 +52,7 @@ def test_ownership_ledger_is_exhaustive_and_assigns_existing_release_authority()
 
     assert {lane["id"] for lane in ledger["lanes"]} == set("ABCDEFGH")
     assert {repository["key"] for repository in ledger["repositories"]} == (
-        validator._required_repository_keys() | {"nirs4all-benchmarks", "nirs4all-repository"}
+        validator._required_repository_keys() | {"nirs4all-benchmarks", "nirs4all-recipes"}
     )
     captain = ledger["release_captain"]
     assert captain["status"] == "assigned-existing-authority"
