@@ -22,7 +22,7 @@
     "nirs4all-providers": "7bdca2cc5fe5426f715745ee4f8d856390fb631a",
     "nirs4all-quality": "636cd148fd8a7aadc6335c267d8760379e10f590",
     "nirs4all-r": "24fdad9965395ea8df1c3dd4efe1e174c7fa3067",
-    "nirs4all-repository": "22c14b69040660af19d769e87621d1f377ff61ff",
+    "nirs4all-recipes": "22c14b69040660af19d769e87621d1f377ff61ff",
     "nirs4all-server": "bf3945a4932df6af1881fb5aa85a12601d1aae07",
     "nirs4all-studio": "21274d093efc947024d8905b6044b8bebc270028",
     "nirs4all-ui": "dd8127b62da719b0511a16488d4e446e23637b88",
@@ -480,13 +480,13 @@
       "inputs": {"core.archive-cli": "runtime", "core.python-wheel": "runtime", "dag.native-cli": "runtime", "dag.r-package": "runtime", "datasets.r-package": "runtime", "dmd.r-package": "runtime", "formats.r-package": "runtime", "io.r-package": "runtime", "methods.r-package": "runtime", "sdk.python-wheel": "runtime"}
     },
     "repository.python-wheel": {
-      "repository": "nirs4all-repository",
+      "repository": "nirs4all-recipes",
       "action": "build",
       "evidence": ["pyproject.toml", ".github/workflows/publish.yml"],
       "inputs": {"access.python-wheel": "runtime"}
     },
     "repository.site": {
-      "repository": "nirs4all-repository",
+      "repository": "nirs4all-recipes",
       "action": "assemble",
       "evidence": ["package.json", ".github/workflows/deploy-pages.yml"],
       "inputs": {"ui.npm": "bundle"}

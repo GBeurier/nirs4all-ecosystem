@@ -58,9 +58,9 @@
 	path = nirs4all-providers
 	url = https://github.com/GBeurier/nirs4all-providers.git
 	branch = main
-[submodule "nirs4all-repository"]
-	path = nirs4all-repository
-	url = https://github.com/GBeurier/nirs4all-repository.git
+[submodule "nirs4all-recipes"]
+	path = nirs4all-recipes
+	url = https://github.com/GBeurier/nirs4all-recipes.git
 	branch = main
 [submodule "nirs4all-studio"]
 	path = nirs4all-studio

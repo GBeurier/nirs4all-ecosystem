@@ -142,7 +142,7 @@
         "repository_forced_best_refit": {
           "status": "strict",
           "evidence": [
-            "The papers/repository step writes repository-best-pipeline.json from the Python ledger, delegates to nirs4all-repository in a subprocess, runs build_catalog, validate_pipeline, get_pipeline, to_nirs4all, and get_pipeline_list, and carries repository-owned forced_best_refit_contract, repository_reopen, repository_validation.ok=true, and provenance fingerprints alongside the Python-executed refit hashes."
+            "The papers/repository step writes repository-best-pipeline.json from the Python ledger, delegates to nirs4all-recipes in a subprocess, runs build_catalog, validate_pipeline, get_pipeline, to_nirs4all, and get_pipeline_list, and carries repository-owned forced_best_refit_contract, repository_reopen, repository_validation.ok=true, and provenance fingerprints alongside the Python-executed refit hashes."
           ],
           "artifacts": [
             "{artifacts_dir}/python-paper-repository/repository-best-pipeline.json"
@@ -228,7 +228,7 @@
             "{artifacts_dir}/wasm-repo-alt-dataset/pipeline-repository-smoke.json"
           ],
           "acceptance": [
-            "pipeline-repository-smoke.json must report repository_forced_best_refit.status=passed, source_repo=GBeurier/nirs4all-repository, force_best_refit=true, descriptor_sha256_verified=true, selected_pipeline_id matching repository_pipeline_id, recipe_sha256 matching repository_pipeline_sha256, and dataset_id matching repository_dataset_id."
+            "pipeline-repository-smoke.json must report repository_forced_best_refit.status=passed, source_repo=GBeurier/nirs4all-recipes, force_best_refit=true, descriptor_sha256_verified=true, selected_pipeline_id matching repository_pipeline_id, recipe_sha256 matching repository_pipeline_sha256, and dataset_id matching repository_dataset_id."
           ]
         },
         "wasm_web_reuse": {
@@ -917,7 +917,7 @@
       ],
       "repos": [
         "nirs4all",
-        "nirs4all-repository",
+        "nirs4all-recipes",
         "nirs4all-papers",
         "nirs4all-web",
         "dag-ml",
@@ -1008,11 +1008,11 @@
           "kind": "export",
           "repo": "nirs4all-papers",
           "delegates_to_repos": [
-            "nirs4all-repository"
+            "nirs4all-recipes"
           ],
           "delegated_invocations": [
             {
-              "repo": "nirs4all-repository",
+              "repo": "nirs4all-recipes",
               "mode": "subprocess",
               "calls": [
                 "build_catalog",
@@ -1022,7 +1022,7 @@
                 "get_pipeline_list"
               ],
               "evidence": [
-                "test_repository_refit_export.py runs a Python subprocess from nirs4all-repository with PYTHONPATH=src, writes forced_best_refit_contract, and records repository_validation.ok=true plus repository_reopen_validated=true in repository-best-pipeline.json."
+                "test_repository_refit_export.py runs a Python subprocess from nirs4all-recipes with PYTHONPATH=src, writes forced_best_refit_contract, and records repository_validation.ok=true plus repository_reopen_validated=true in repository-best-pipeline.json."
               ],
               "artifacts": [
                 "{artifacts_dir}/python-paper-repository/repository-best-pipeline.json"
@@ -1084,7 +1084,7 @@
       "repos": [
         "nirs4all-web",
         "nirs4all-core",
-        "nirs4all-repository",
+        "nirs4all-recipes",
         "nirs4all-providers",
         "nirs4all-datasets",
         "nirs4all-ui"
@@ -1158,11 +1158,11 @@
           "kind": "execute",
           "repo": "nirs4all-web",
           "delegates_to_repos": [
-            "nirs4all-repository"
+            "nirs4all-recipes"
           ],
           "delegated_invocations": [
             {
-              "repo": "nirs4all-repository",
+              "repo": "nirs4all-recipes",
               "mode": "fixture-provenance",
               "calls": [
                 "repository fixture manifest import",
@@ -1463,7 +1463,7 @@
         "nirs4all-providers",
         "nirs4all-datasets",
         "nirs4all-io",
-        "nirs4all-repository",
+        "nirs4all-recipes",
         "nirs4all-core"
       ],
       "tags": [
@@ -1522,11 +1522,11 @@
           "kind": "prepare",
           "repo": "nirs4all-providers",
           "delegates_to_repos": [
-            "nirs4all-repository"
+            "nirs4all-recipes"
           ],
           "delegated_invocations": [
             {
-              "repo": "nirs4all-repository",
+              "repo": "nirs4all-recipes",
               "mode": "provider-api",
               "calls": [
                 "PipelineProvider.get_pipeline_list",
@@ -1537,7 +1537,7 @@
                 "PipelineProvider.get_bundle"
               ],
               "evidence": [
-                "test_dataset_provider_repository_roundtrip.py adds nirs4all-repository/src to sys.path, resolves PipelineProvider(root=nirs4all-repository), verifies the selected pipeline, and emits provider-resolution.json plus repository-index.json and repository-pipeline.n4a.json."
+                "test_dataset_provider_repository_roundtrip.py adds nirs4all-recipes/src to sys.path, resolves PipelineProvider(root=nirs4all-recipes), verifies the selected pipeline, and emits provider-resolution.json plus repository-index.json and repository-pipeline.n4a.json."
               ],
               "artifacts": [
                 "{artifacts_dir}/provider-repository-roundtrip/provider-resolution.json",

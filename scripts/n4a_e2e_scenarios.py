@@ -72,12 +72,12 @@ REQUIRED_SUITE_WORKFLOW_SURFACES = {
     },
     "datasets_io_repository": {
         "languages": {"python", "javascript_wasm"},
-        "repos": {"nirs4all-core", "nirs4all-datasets", "nirs4all-io", "nirs4all-repository"},
+        "repos": {"nirs4all-core", "nirs4all-datasets", "nirs4all-io", "nirs4all-recipes"},
         "tags": {"datasets", "io", "repository", "pipeline"},
     },
     "papers_repository_save": {
         "languages": {"python"},
-        "repos": {"nirs4all-papers", "nirs4all-repository"},
+        "repos": {"nirs4all-papers", "nirs4all-recipes"},
         "tags": {"papers", "repository", "workspace_save"},
     },
     "multimodal_roundtrip": {
@@ -139,7 +139,7 @@ V1_REFACTOR_PHASE_ORDER = (
     "wasm_web_reuse",
 )
 V1_REFACTOR_PHASES = set(V1_REFACTOR_PHASE_ORDER)
-REPOSITORY_REPO = "nirs4all-repository"
+REPOSITORY_REPO = "nirs4all-recipes"
 REPOSITORY_FORCED_REFIT_PHASE = "repository_forced_best_refit"
 ALLOWED_V1_REFACTOR_STATUSES = {
     "strict",
@@ -422,7 +422,7 @@ SCENARIO_ARTIFACT_REQUIREMENTS: dict[str, dict[str, list[dict[str, Any]]]] = {
             {"path": "status", "equals": "passed"},
             {"path": "repository_descriptor_verified", "equals": True},
             {"path": "repository_forced_best_refit.status", "equals": "passed"},
-            {"path": "repository_forced_best_refit.source_repo", "equals": "GBeurier/nirs4all-repository"},
+            {"path": "repository_forced_best_refit.source_repo", "equals": "GBeurier/nirs4all-recipes"},
             {"path": "repository_forced_best_refit.force_best_refit", "equals": True},
             {"path": "repository_forced_best_refit.descriptor_sha256_verified", "equals": True},
             {"path": "repository_forced_best_refit.selected_pipeline_id", "equals_path": "repository_pipeline_id"},

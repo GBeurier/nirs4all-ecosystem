@@ -127,7 +127,7 @@ hosted workflows package and verify deliveries, with short platform UI checks.
 | `dag-ml` | `main` | public |
 | `dag-ml-data` | `main` | public |
 | `nirs4all-benchmarks` | `main` | public |
-| `nirs4all-repository` | `main` | public |
+| `nirs4all-recipes` | `main` | public |
 | `nirs4all` | `main` | public |
 | `nirs4all-studio` | `main` | public |
 | `nirs4all-web` | `main` | public client-side-only browser/WASM app |

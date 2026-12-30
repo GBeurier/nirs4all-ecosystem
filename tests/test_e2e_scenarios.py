@@ -994,12 +994,12 @@ def test_cross_language_e2e_declares_requested_complex_workflows() -> None:
         },
         "e2e-python-reopen-paper-repository-refit": {
             "languages": {"python", "native", "javascript_wasm", "web"},
-            "repos": {"nirs4all", "nirs4all-repository", "nirs4all-papers", "nirs4all-web", "dag-ml"},
+            "repos": {"nirs4all", "nirs4all-recipes", "nirs4all-papers", "nirs4all-web", "dag-ml"},
             "tags": {"pipeline", "repository", "papers", "workspace_save", "parity"},
         },
         "e2e-wasm-open-repo-pipeline-alt-dataset": {
             "languages": {"javascript_wasm", "web", "python"},
-            "repos": {"nirs4all-web", "nirs4all-core", "nirs4all-repository", "nirs4all-datasets", "nirs4all-ui"},
+            "repos": {"nirs4all-web", "nirs4all-core", "nirs4all-recipes", "nirs4all-datasets", "nirs4all-ui"},
             "tags": {"pipeline", "repository", "predictions", "web_results"},
         },
         "e2e-core-ui-custom-app-host": {
@@ -1019,7 +1019,7 @@ def test_cross_language_e2e_declares_requested_complex_workflows() -> None:
         },
         "e2e-dataset-provider-repository-roundtrip": {
             "languages": {"python", "r", "javascript_wasm"},
-            "repos": {"nirs4all-core", "nirs4all-providers", "nirs4all-datasets", "nirs4all-repository"},
+            "repos": {"nirs4all-core", "nirs4all-providers", "nirs4all-datasets", "nirs4all-recipes"},
             "tags": {"datasets", "repository", "pipeline", "parity"},
         },
         "e2e-pipeline-generation-performance-compare": {
@@ -1078,7 +1078,7 @@ def test_cross_language_e2e_suite_spans_requested_surface_families() -> None:
         "papers_repository_refit": _match(
             languages={"python"},
             tags={"papers", "repository", "workspace_save"},
-            repos={"nirs4all-papers", "nirs4all-repository"},
+            repos={"nirs4all-papers", "nirs4all-recipes"},
         ),
         "wasm_web_repository_predictions": _match(
             languages={"javascript_wasm", "web", "python"},
@@ -1287,13 +1287,13 @@ def test_cross_language_e2e_repository_scenarios_document_repository_invocation(
             for artifact in step.get("produces", [])
         }
         repository_steps = [
-            step for step in scenario["steps"] if step["repo"] == "nirs4all-repository"
+            step for step in scenario["steps"] if step["repo"] == "nirs4all-recipes"
         ]
         repository_delegations = [
             delegated
             for step in scenario["steps"]
             for delegated in step.get("delegated_invocations", [])
-            if delegated["repo"] == "nirs4all-repository"
+            if delegated["repo"] == "nirs4all-recipes"
         ]
         assert repository_steps or repository_delegations, scenario["id"]
         for delegated in repository_delegations:
@@ -2792,7 +2792,7 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
     assert report["repos"] == {
         "dag-ml": 4,
         "dag-ml-data": 2,
-        "nirs4all": 6,
+        "nirs4all": 5,
         "nirs4all-cluster": 1,
         "nirs4all-core": 9,
         "nirs4all-datasets": 4,
@@ -2801,9 +2801,9 @@ def test_cross_language_e2e_cli_coverage_json_exposes_readiness_and_gaps() -> No
         "nirs4all-methods": 6,
         "nirs4all-papers": 1,
         "nirs4all-providers": 3,
-        "nirs4all-repository": 3,
-        "nirs4all-ui": 3,
-        "nirs4all-web": 5,
+        "nirs4all-recipes": 3,
+        "nirs4all-ui": 2,
+        "nirs4all-web": 4,
     }
     assert report["ready_count"] + report["blocked_count"] == 10
     assert set(report["v1_refactor_phase_status_counts"]) == {
@@ -3312,7 +3312,7 @@ def test_cross_language_e2e_semantic_tags_require_matching_runtime_steps(tmp_pat
     manifest_path = tmp_path / "repository-without-delegate.json"
     _write_json(manifest_path, manifest)
 
-    with pytest.raises(e2e.E2EScenarioError, match="nirs4all-repository step or documented delegated invocation"):
+    with pytest.raises(e2e.E2EScenarioError, match="nirs4all-recipes step or documented delegated invocation"):
         e2e.validate_scenarios(manifest_path)
 
     manifest = _read_manifest()
@@ -3536,8 +3536,8 @@ def test_cross_language_e2e_plan_exposes_hybrid_web_gaps_and_strict_checks() -> 
     assert plan["v1_refactor_contract"]["python_parity"]["status"] == "strict"
     assert plan["v1_refactor_contract"]["repository_forced_best_refit"]["status"] == "strict"
     assert plan["v1_refactor_contract"]["wasm_web_reuse"]["status"] == "strict"
-    assert plan["steps"][0]["delegates_to_repos"] == ["nirs4all-repository"]
-    assert plan["steps"][0]["delegated_invocations"][0]["repo"] == "nirs4all-repository"
+    assert plan["steps"][0]["delegates_to_repos"] == ["nirs4all-recipes"]
+    assert plan["steps"][0]["delegated_invocations"][0]["repo"] == "nirs4all-recipes"
     assert plan["steps"][0]["delegated_invocations"][0]["artifacts"]
 
 
