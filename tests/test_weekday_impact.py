@@ -121,3 +121,49 @@ def test_rust_inventory_records_real_integration_targets_and_deduplicates_worksp
     result = affected_crates({"owner": manifests}, {"owner": "Org/owner"},
                              {"owner": (["crates/native/src/lib.rs", "crates/native/tests/io.rs"], "paths")})
     assert result["local_workspace_tests"] == ["native"]
+
+
+def test_native_candidate_keeps_browser_series_locked(tmp_path, monkeypatch):
+    import pytest
+    from n4a_cargo_candidate import run
+
+    producer, consumer = tmp_path / "producer", tmp_path / "consumer"
+    producer.mkdir()
+    consumer.mkdir()
+    manifest = producer / "Cargo.toml"
+    manifest.write_text('[package]\nname="engine"\nversion="0.4.0"\n')
+    lock = consumer / "Cargo.lock"
+    registry = 'source="registry+https://github.com/rust-lang/crates.io-index"\n'
+    browser = '[[package]]\nname="engine"\nversion="0.3.0"\n' + registry
+    native = '[[package]]\nname="engine"\nversion="0.4.0"\n'
+    lock.write_text(browser + native + registry)
+    tests = []
+
+    def output(args, **kwargs):
+        if args[0] == "git":
+            return "" if "status" in args else "commit"
+        if args[0] == "rustc":
+            return "host: linux"
+        assert "metadata" in args and args[args.index("--features") + 1] == "app/native"
+        lock.write_text(browser + native)
+        return json.dumps({
+            "workspace_members": ["app"],
+            "packages": [{"id": "app", "name": "app"}, {"id": "old", "name": "engine", "version": "0.3.0"},
+                         {"id": "new", "name": "engine", "version": "0.4.0", "manifest_path": str(manifest)}],
+            "resolve": {"nodes": [{"id": "app", "deps": [{"pkg": "old"}, {"pkg": "new"}]},
+                                  {"id": "new", "deps": []}, {"id": "old", "deps": []}]},
+        })
+
+    monkeypatch.setattr(subprocess, "check_output", output)
+    monkeypatch.setattr(subprocess, "run", lambda args, **kwargs: tests.append(args))
+    receipt = run(producer, consumer, ["Cargo.toml"], "app", ["scientific"], "native")
+    assert receipt["features"] == "native"
+    assert tests[0][-6:] == ["--features", "app/native", "-p", "app", "--test", "scientific"]
+
+    lock.write_text(browser)
+    with pytest.raises(ValueError, match="engine 0.4.0"):
+        run(producer, consumer, ["Cargo.toml"], "app", ["scientific"], "native")
+    lock.write_text(browser.replace("0.3.0", "0.3.1") + native + registry)
+    with pytest.raises(ValueError, match="unrelated dependency resolution changed"):
+        run(producer, consumer, ["Cargo.toml"], "app", ["scientific"], "native")
+    assert len(tests) == 1

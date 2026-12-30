@@ -108,7 +108,8 @@ jobs:
         run: |
           python ecosystem/scripts/n4a_cargo_candidate.py --producer producer --consumer consumer \
             --manifest crates/nirs4all-preflight/Cargo.toml --manifest crates/nirs4all-preflight-core/Cargo.toml \
-            --package nirs4all-domains --test browser --test browser_preprocessing --receipt cargo-handoff.json
+            --package nirs4all-domains --features native --test scientific --test structure \
+            --test browser --test browser_preprocessing --receipt cargo-handoff.json
       - uses: actions/upload-artifact@v7
         with:
           name: domains-candidate-qualification
