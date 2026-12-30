@@ -1,32 +1,32 @@
 {
   "schema_version": "n4a.artifact-graph/v1",
   "reviewed_sources": {
-    "dag-ml": "39dc7c7380363fd857c715be06b2b51724b443ee",
-    "dag-ml-data": "65d6615808fd4e9af0f7979bea15b00d9d3d642f",
-    "nirs4all": "e4ba1075cbc42e782b8935e33b87046439df0167",
+    "dag-ml": "707138fbca1a99f82ba74a10af4c21f22b3d2a3f",
+    "dag-ml-data": "105127a8ba26187f06ad18c34ce9daa5bf0c3843",
+    "nirs4all": "c2a3b567f10806baa32ce0227be9aaeb8f66a046",
     "nirs4all-aom": "2c513f88bd8d6daf13ce9bf85a0ec72bdcdbec9b",
-    "nirs4all-benchmarks": "e5e382b85213b5a1220227aaf0e9a9103fc92708",
-    "nirs4all-cluster": "ca62f739816792b11179252b16997904beb77f18",
+    "nirs4all-benchmarks": "b10fb71bda0d4d3208830d6cca55d9ce3e8fa888",
+    "nirs4all-cluster": "5bfe8c110804c97049a97cd2971f55defa4f0b00",
     "nirs4all-cockpit": "02e725036eaf1516d6a1fd8829d43ea8bf084d70",
-    "nirs4all-core": "35a21654f1f44463c2177d551dca6a6a5a84fe23",
-    "nirs4all-datasets": "926c12e91f8bde6f60c451d9ce6d6d6be4207fee",
-    "nirs4all-device": "6a9f8b6706231a7b616052304998c17565bfbb1d",
+    "nirs4all-core": "f298a90590a9ecaa4480df5fd8a1c81d18ca6b4c",
+    "nirs4all-datasets": "486b7b19d4069cd7fc6fe3eb107ceee89ff45464",
+    "nirs4all-device": "dc6d893f93007c1f18e1a6c307dc912471d10b00",
     "nirs4all-domains": "82d43a8565571b2d4f31d478f64b136636fb9b0e",
     "nirs4all-ecosystem": "db022ed169805ed74112d57d3c872804c5c53957",
-    "nirs4all-formats": "46e52d21543fe8706479c83f5445b00a4ea5a298",
-    "nirs4all-io": "334750793d21fd7fd5ef8b24729abd561503a2e1",
-    "nirs4all-methods": "abe6dd142d3c5593c8f6b26f32122055f12c3b3b",
-    "nirs4all-org": "87e8326b0e9ba8964bcafe9c03a0426dc4e6a022",
-    "nirs4all-papers": "e431a06ebac8739b6656ccd013b61260e6288942",
-    "nirs4all-preflight": "7f1be5e53d8e45e3d056084f23d7873d66623533",
-    "nirs4all-providers": "7bdca2cc5fe5426f715745ee4f8d856390fb631a",
-    "nirs4all-quality": "636cd148fd8a7aadc6335c267d8760379e10f590",
-    "nirs4all-r": "24fdad9965395ea8df1c3dd4efe1e174c7fa3067",
-    "nirs4all-recipes": "22c14b69040660af19d769e87621d1f377ff61ff",
+    "nirs4all-formats": "58341c932117d5ed1738ffb1483fa0c11b3d857a",
+    "nirs4all-io": "52b8e3471e75ba197cfaa2257210d21953c3bfe8",
+    "nirs4all-methods": "936ffbbdb51cd3a0396040f57b9b39855d1947c2",
+    "nirs4all-org": "47b12ecdd9699038d9f1898bd7c3ef5b506814bc",
+    "nirs4all-papers": "51af23f61f47fe33118c058f63f50b0a22fd7aad",
+    "nirs4all-preflight": "24533b4c405d4cfdfa3f22aa601295af66426360",
+    "nirs4all-providers": "3b65c0c91edc5477d020b5ca7f2e3af762254e78",
+    "nirs4all-quality": "6f41dfb9704ffe957819700b99752a0842d5a568",
+    "nirs4all-r": "57385c90267c8f7af73c58bb45de023f537e540f",
+    "nirs4all-recipes": "03d9ef07bf4b8f4470e5905d18cf6e95464047dd",
     "nirs4all-server": "bf3945a4932df6af1881fb5aa85a12601d1aae07",
     "nirs4all-studio": "21274d093efc947024d8905b6044b8bebc270028",
-    "nirs4all-ui": "dd8127b62da719b0511a16488d4e446e23637b88",
-    "nirs4all-web": "e04c8a8b0e07c66748d97c1dbc6900489fd8ab67"
+    "nirs4all-ui": "314ae0cea89217835be95562255640b78acb97a5",
+    "nirs4all-web": "0e027e955f3c3fa32dcebff13b8a1fa39ef431be"
   },
   "artifacts": {
     "access.python-wheel": {
@@ -86,7 +86,7 @@
     "core.matlab-octave": {
       "repository": "nirs4all-core",
       "action": "assemble",
-      "evidence": [".github/workflows/release-matlab.yml", "scripts/build-matlab-package.sh", "bindings/matlab/README.md", "bindings/matlab/+nirs4all/predictMultimodalArchive.m"],
+      "evidence": [".github/workflows/release-matlab.yml", "scripts/build-matlab-package.sh", "bindings/matlab/README.md", "bindings/matlab/+nirs4all/predict.m"],
       "inputs": {"core.archive-cli": "runtime", "core.rust-crate": "bundle", "dag.native-cli": "runtime", "methods.matlab-octave": "runtime"}
     },
     "core.native-wasm": {
@@ -494,7 +494,7 @@
     "sdk.mixed-process-check": {
       "repository": "nirs4all",
       "action": "qualify",
-      "evidence": ["tests/integration/api/test_methods_mixed_process.py", "docs/source/reference/multimodal_execution_matrix.md"],
+      "evidence": ["tests/conformance/run.sh", "tests/conformance/run_scenarios.py", ".github/workflows/conformance.yml"],
       "inputs": {"core.archive-cli": "runtime", "dag.native-cli": "runtime", "r.source-package": "runtime", "sdk.python-wheel": "runtime"}
     },
     "sdk.python-wheel": {

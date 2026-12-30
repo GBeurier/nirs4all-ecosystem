@@ -12,14 +12,50 @@ status. The [operation matrix](snapshots/SDK_2026-12-19.csv) lists each
 checked case and expected refusal by client. The
 [previous snapshot](snapshots/SDK_2026-12-18.md) covers Python 1.8.
 
-## Current owner cohort — November 2026
+## SDK 1.11 source selection — December 2026
 
-The active [manifest](docs/contracts/release/aggregation-manifest.n4a.json) and
-[generated lock](docs/contracts/release/aggregation-lock.n4a.lock.json) select the
-current seven aggregate owners. The [surface matrix](docs/contracts/release/public-v1-surface-matrix.n4a.json)
-accounts for independent products; the [native ledger](docs/contracts/release/native-capability-ledger.v1.json)
-limits qualification to its explicit operation, source, runtime and platform evidence.
-Source declarations and parent gitlinks do not establish universal parity or publication.
+The [SDK manifest](docs/contracts/release/cohort/sdk-1.11.0.n4a.json)
+selects the Linux CPU packages for the [candidate checks](docs/CANDIDATE_COHORT.md).
+The [artifact graph](docs/contracts/release/ARTIFACT_GRAPH.md) tracks the
+input revisions of the other products. Each link below identifies the
+source selected by the parent repository.
+
+| Project | Version | Source |
+| --- | --- | --- |
+| Methods | 1.11.0 | [`936ffbbd`](https://github.com/GBeurier/nirs4all-methods/commit/936ffbbdb51cd3a0396040f57b9b39855d1947c2) |
+| DAG-ML Data | 0.4.0 | [`105127a8`](https://github.com/GBeurier/dag-ml-data/commit/105127a8ba26187f06ad18c34ce9daa5bf0c3843) |
+| DAG-ML | 0.13.0 | [`707138fb`](https://github.com/GBeurier/dag-ml/commit/707138fbca1a99f82ba74a10af4c21f22b3d2a3f) |
+| Formats | 0.6.0 | [`58341c93`](https://github.com/GBeurier/nirs4all-formats/commit/58341c932117d5ed1738ffb1483fa0c11b3d857a) |
+| IO | 0.8.0 | [`52b8e347`](https://github.com/GBeurier/nirs4all-io/commit/52b8e3471e75ba197cfaa2257210d21953c3bfe8) |
+| Datasets | 0.5.0 | [`486b7b19`](https://github.com/GBeurier/nirs4all-datasets/commit/486b7b19d4069cd7fc6fe3eb107ceee89ff45464) |
+| Core | 0.11.2 | [`f298a905`](https://github.com/GBeurier/nirs4all-core/commit/f298a90590a9ecaa4480df5fd8a1c81d18ca6b4c) |
+| Python SDK | 1.11.0 | [`c2a3b567`](https://github.com/GBeurier/nirs4all/commit/c2a3b567f10806baa32ce0227be9aaeb8f66a046) |
+| R | 0.12.0 | [`57385c90`](https://github.com/GBeurier/nirs4all-r/commit/57385c90267c8f7af73c58bb45de023f537e540f) |
+| Recipes | 0.3.0 | [`03d9ef07`](https://github.com/GBeurier/nirs4all-recipes/commit/03d9ef07bf4b8f4470e5905d18cf6e95464047dd) |
+| Providers | 0.4.0 | [`3b65c0c9`](https://github.com/GBeurier/nirs4all-providers/commit/3b65c0c91edc5477d020b5ca7f2e3af762254e78) |
+| UI | 0.4.1 | [`314ae0ce`](https://github.com/GBeurier/nirs4all-ui/commit/314ae0cea89217835be95562255640b78acb97a5) |
+| Web | 0.8.0 | [`0e027e95`](https://github.com/GBeurier/nirs4all-web/commit/0e027e955f3c3fa32dcebff13b8a1fa39ef431be) |
+| Preflight | 0.4.0 | [`24533b4c`](https://github.com/GBeurier/nirs4all-preflight/commit/24533b4c405d4cfdfa3f22aa601295af66426360) |
+| Quali | 0.3.0 | [`6f41dfb9`](https://github.com/GBeurier/nirs4all-quality/commit/6f41dfb9704ffe957819700b99752a0842d5a568) |
+| Device | 0.3.0 | [`dc6d893f`](https://github.com/GBeurier/nirs4all-device/commit/dc6d893f93007c1f18e1a6c307dc912471d10b00) |
+| Arena | 0.2.0 | [`b10fb71b`](https://github.com/GBeurier/nirs4all-benchmarks/commit/b10fb71bda0d4d3208830d6cca55d9ce3e8fa888) |
+| Cluster | 0.2.0 | [`5bfe8c11`](https://github.com/GBeurier/nirs4all-cluster/commit/5bfe8c110804c97049a97cd2971f55defa4f0b00) |
+
+The [shared host run](https://github.com/GBeurier/nirs4all-core/actions/runs/52838639571)
+checked 319 scenarios on Python, R, Octave, Node and Rust. Installed-package
+checks and product deployments have their own scope. [Web](https://web.nirs4all.org/)
+0.8.0 bundles Core 0.11.0 and UI 0.4.1. Python SDK 1.11.0 requires Core
+0.11.1 or later in the 0.11 series. Studio retains its independent release cycle.
+
+The November [aggregation manifest](docs/contracts/release/aggregation-manifest.n4a.json),
+[generated lock](docs/contracts/release/aggregation-lock.n4a.lock.json),
+[surface matrix](docs/contracts/release/public-v1-surface-matrix.n4a.json) and
+[native ledger](docs/contracts/release/native-capability-ledger.v1.json)
+retain their recorded profiles. The earlier end-to-end plans depend on
+scripts retired in the December Core and SDK sources. Their historical
+evidence does not qualify those paths on SDK 1.11.
+
+## Historical owner cohort — November 2026
 
 The 19–20 November source cohort selects these immutable published releases:
 

@@ -191,6 +191,18 @@ each tag (or GitHub release) on the tested commit only, then waits until every
 package of that member is on its registry before the next member. Rerunning it
 skips tags that already point at the tested commit and refuses any other.
 
+## Rebuild the Python 1.11.0 cohort
+
+Use [sdk-1.11.0.n4a.json](contracts/release/cohort/sdk-1.11.0.n4a.json)
+to build the Linux SDK and DAG-ML 0.13.0 CLI with Core 0.11.2, Methods
+1.11.0, Formats 0.6.0, DMD 0.4.0 and IO 0.8.0. The manifest checks the
+source commits behind both build tags and refuses requirement changes.
+
+```bash
+python3 scripts/n4a_cohort.py run \
+  --manifest docs/contracts/release/cohort/sdk-1.11.0.n4a.json
+```
+
 ## Rebuild the Python 1.10.0 cohort
 
 Use [sdk-1.10.0.n4a.json](contracts/release/cohort/sdk-1.10.0.n4a.json)
