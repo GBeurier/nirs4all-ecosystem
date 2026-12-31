@@ -52,8 +52,9 @@ DAG-ML-Data, IO, DAG-ML, Core, SDK, Studio, Web.
   repository root. Separate snapshots allow different commits, each with
   its own `r/` package and root workflows. These gates do not qualify R.
   The reviewed pre-merge Core commits listed in `members.n4a.json` retain
-  their original source repository. The release plan uses each Rust, Python
-  and npm package version for its own Core tag and registry check.
+  their original source repository. The release plan uses the Rust, Python, npm
+  and MATLAB/Octave package versions for their respective Core tags.
+  MATLAB/Octave ships as a GitHub release asset.
 - `published` installs the release the product ships: when Studio is a source
   member, a published Python member comes from PyPI at Studio's exact `install`
   version (`recommended-config.json`, `required` block), so the cohort tests the

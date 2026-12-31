@@ -119,7 +119,8 @@
       },
       "publishes": {"crates": ["nirs4all"], "pypi": ["nirs4all-core"], "npm": ["nirs4all"]},
       "release": {
-        "tags_by_source": {"rust": "core-v{version}", "python": "core-python-v{version}", "npm": "npm-v{version}"},
+        "version_files": {"matlab": "bindings/matlab/VERSION"},
+        "tags_by_source": {"rust": "core-v{version}", "python": "core-python-v{version}", "npm": "npm-v{version}", "matlab": "matlab-v{version}"},
         "registry_versions": {"crates": "rust", "pypi": "python", "npm": "npm"}
       },
       "gates": [

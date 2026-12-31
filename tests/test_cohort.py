@@ -568,12 +568,18 @@ def test_unified_source_snapshots_keep_independent_refs_and_one_crate_owner(tmp_
     first = _repo(repo, {
         "core/Cargo.toml": '[package]\nname = "nirs4all"\nversion = "0.11.2"\n',
         "r/DESCRIPTION": "Version: 0.12.0",
+        "core/bindings/matlab/VERSION": "0.11.5\n",
         "pyproject.toml": "first",
         ".github/workflows/core-ci.yml": "name: Core CI",
     })
     second = _repo(repo, {"pyproject.toml": "second", "r/DESCRIPTION": "Version: 0.12.1"})
     core = manager.snapshot_commit(recipes["core"], cohort.MemberSpec("core", first), first)
     sdk = manager.snapshot_commit(recipes["sdk"], cohort.MemberSpec("sdk", second), second)
+    instance = cohort.Cohort.__new__(cohort.Cohort)
+    instance.recipes = recipes
+    instance.snapshots = {"core": core}
+    instance.crates = {}
+    assert instance.member_versions("core")["sources"]["matlab"] == "0.11.5"
     assert core.root.name == "core"
     assert (core.root.parent / ".github/workflows/core-ci.yml").is_file()
     assert (core.root.parent / "r/DESCRIPTION").read_text() == "Version: 0.12.0"
@@ -605,9 +611,9 @@ def test_core_member_selects_only_reviewed_historical_sources(tmp_path: Path) ->
 
 def test_release_plan_uses_independent_core_registry_versions(tmp_path: Path) -> None:
     report = _report(members={"core": {"published": False, "commit": "1" * 40,
-                                       "versions": {"sources": {"rust": "0.11.2", "python": "0.11.3", "npm": "0.11.4"}}}})
+                                       "versions": {"sources": {"rust": "0.11.2", "python": "0.11.3", "npm": "0.11.4", "matlab": "0.11.5"}}}})
     assert cohort.release_plan(_plan_args(tmp_path, report)) == 2  # no local commit
     item, = json.loads((tmp_path / "plan.json").read_text())["plan"]
     assert item["repo"] == "GBeurier/nirs4all"
-    assert item["tags"] == ["core-v0.11.2", "core-python-v0.11.3", "npm-v0.11.4"]
+    assert item["tags"] == ["core-v0.11.2", "core-python-v0.11.3", "npm-v0.11.4", "matlab-v0.11.5"]
     assert {v["registry"]: v["version"] for v in item["registry"]} == {"crates": "0.11.2", "pypi": "0.11.3", "npm": "0.11.4"}

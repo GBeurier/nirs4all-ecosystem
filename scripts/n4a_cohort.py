@@ -1345,6 +1345,11 @@ class Cohort:
     def member_versions(self, key: str) -> dict[str, Any]:
         component = {"key": key, "version_sources": [dict(s, allow_untracked=True) for s in self.recipes[key].data.get("version_sources", [])]}
         versions = release_lock.collect_versions(self.snapshots[key].root, component)
+        snapshot = self.snapshots[key]
+        recipe = self.recipes[key].for_commit(snapshot.commit)
+        for channel, path in recipe.data.get("release", {}).get("version_files", {}).items():
+            if path in snapshot.files:
+                versions[channel] = snapshot.original_text(path).strip()
         crates = {name: info["version"] for name, info in self.crates.items() if self.crate_owner[name] == key}
         return {"sources": {k: (v.get("value") if isinstance(v, dict) else v) for k, v in versions.items()}, "crates": crates}
 
@@ -1561,8 +1566,8 @@ def release_plan(args: argparse.Namespace) -> int:
         item["version"] = version
         item["tags"] = [t.format(version=version) for t in release.get("tags", [])]
         for channel, tag in release.get("tags_by_source", {}).items():
-            if not sources.get(channel):
-                item["blockers"].append(f"missing {channel} version")
+            if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", str(sources.get(channel, ""))):
+                item["blockers"].append(f"missing or invalid {channel} version")
             else:
                 item["tags"].append(tag.format(version=sources[channel]))
         publishes = recipe.data.get("publishes", {})
