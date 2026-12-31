@@ -12,6 +12,20 @@ status. The [operation matrix](snapshots/SDK_2026-12-19.csv) lists each
 checked case and expected refusal by client. The
 [previous snapshot](snapshots/SDK_2026-12-18.md) covers Python 1.8.
 
+## SDK 1.11.1 and neural regression
+
+The [Linux CPU cohort](docs/contracts/release/cohort/sdk-1.11.1.n4a.json)
+selects [DAG-ML 0.13.1](https://github.com/GBeurier/dag-ml/commit/bcee2a873537ac2422aa5969e12a28a9c1db3634),
+Core 0.11.3 and [Python SDK 1.11.1](https://github.com/GBeurier/nirs4all/commit/87acc0cd602fc6a50ff788a458c905dfe6e8408e).
+[Core 0.11.3 and R 0.12.1](https://github.com/GBeurier/nirs4all/commit/9af68db328ee9a5b9ad8277f7fe94a3a0f548f66)
+share a release commit. The [unified submodule](nirs4all) also includes
+the subsequent Conda recipe update.
+
+The [shared conformance run](https://github.com/GBeurier/nirs4all/actions/runs/52989757715)
+on that Core release commit passed 319 scenarios on each of Python, R, Rust, Octave and Node, plus 157
+negative controls. The [neural exchange check](docs/CANDIDATE_COHORT.md#neural-regression-exchange)
+separately compares predictions from a fitted PyTorch regressor across these hosts.
+
 ## SDK 1.11 source selection — December 2026
 
 The [SDK manifest](docs/contracts/release/cohort/sdk-1.11.0.n4a.json)

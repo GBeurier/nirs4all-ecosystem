@@ -37,6 +37,14 @@ Candidate builds wait for their candidate material inputs. Qualification separat
 
 Two gates cover the multimodal clients. Select `core.installed-workflows-check` for the shared installed clients, including Node and Octave. Select `sdk.mixed-process-check` for the Python and R launchers in the shared conformance suite. From `nirs4all/core/`, run `HOSTS="python r" bash conformance/run_all.sh "$(mktemp -d)"` with the matching native CLIs installed. Run the corresponding owner's checks with required profiles enabled. A plan records which inputs to test and supplies no evidence of execution.
 
+### Neural regression exchange
+
+Select `core.neural-exchange-check` for `onnx-neural-regression@1`.
+The [exchange instructions](../../CANDIDATE_COHORT.md#neural-regression-exchange)
+describe the optional runtimes and the owner command. This gate exercises
+a fitted model on five hosts. Its scope is prediction. Training and refitting
+remain on the Python host.
+
 ## Rollout
 
 1. Run the read-only planner with explicit affected artifacts. Validate named paths with owner manifests, release workflows and staged inputs. Treat unlisted bindings, delivery variants and capability profiles as outside the automated impact decision until their inputs are declared and verified.

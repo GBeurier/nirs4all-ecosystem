@@ -145,6 +145,17 @@ def test_installed_workflows_and_mixed_process_have_distinct_runtime_inputs():
         assert mixed not in checks
 
 
+def test_neural_exchange_tracks_the_five_readers_and_embedded_dag_code():
+    gate = "core.neural-exchange-check"
+    readers = {"core.archive-cli", "core.matlab-octave", "core.npm", "core.python-wheel", "r.source-package", "sdk.python-wheel"}
+    baseline = plan("--artifact", gate)
+    assert not baseline["builds"]
+    assert readers <= set(index(baseline, "qualification")[gate]["baseline_inputs"])
+    for changed in readers | {"dag.rust-crates"}:
+        checks = index(plan("--artifact", changed), "qualification")
+        assert changed in checks[gate]["candidate_inputs"]
+
+
 def test_full_qualification_covers_every_declared_repository():
     result = plan("--full")
     graph = json.loads(GRAPH.read_text())

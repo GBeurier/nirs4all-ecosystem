@@ -200,6 +200,47 @@ each tag (or GitHub release) on the tested commit only, then waits until every
 package of that member is on its registry before the next member. Rerunning it
 skips tags that already point at the tested commit and refuses any other.
 
+## Neural regression exchange
+
+DAG-ML 0.13.1 adds graph admission for `onnx-neural-regression@1`.
+Core 0.11.3 binds the embedded graph to ordered inputs and targets in a
+V1 container. The Python SDK 1.11.1 exports the fitted PyTorch regressor.
+R 0.12.1 and MATLAB/Octave predict through the Core CLI.
+
+The [Linux CPU manifest](contracts/release/cohort/sdk-1.11.1.n4a.json)
+checks the SDK and DAG-ML release tags against their reviewed commits.
+It selects the published Core wheel, Methods 1.11.0, Formats 0.6.0,
+DMD 0.4.0 and IO 0.8.0. The IO selection matches the Core CLI lock.
+This exchange uses synthetic rows and requires neither the optional
+Datasets package nor the UI.
+
+```bash
+python3 scripts/n4a_cohort.py run \
+  --manifest docs/contracts/release/cohort/sdk-1.11.1.n4a.json \
+  --stop-after pins
+python3 scripts/n4a_artifact_graph.py --artifact core.neural-exchange-check
+```
+
+Omit `--stop-after pins` for the full Linux rebuild. To test Core from
+source, add `--set core=9af68db328ee9a5b9ad8277f7fe94a3a0f548f66`.
+All four Core tags and `r-v0.12.1` select that commit.
+
+Run `python conformance/archives/neural.py` from `nirs4all/core/` for the
+numerical check. Use the SDK with PyTorch, scikit-learn, ONNX and ONNX
+Runtime CPU, the installed R package and jsonlite, Octave, Node with the
+built WASM package and onnxruntime-web, and a Core CLI built with
+`--features onnx-runtime`. Set `N4M_LIBRARY_PATH`, `NIRS4ALL_CORE_CLI`
+and `ORT_DYLIB_PATH` to the corresponding trusted binaries. For installed
+clients, set `NODE_CLIENT` to the npm project with `nirs4all` and
+`onnxruntime-web`, and `NIRS4ALL_MATLAB` to the directory containing
+`+nirs4all`.
+
+The test standardizes float64 measurements before casting to float32.
+Python, Rust, R, Octave and Node read one archive and compare both outputs
+with the fitted pipeline on batches of 1, 7 and 16 held-out rows. The
+absolute tolerance of `2e-6` applies to this example. Record the selected
+commits, runtime versions and results separately from earlier V1 evidence.
+
 ## Rebuild the Python 1.11.0 cohort
 
 Use [sdk-1.11.0.n4a.json](contracts/release/cohort/sdk-1.11.0.n4a.json)
