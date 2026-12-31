@@ -97,8 +97,19 @@
     },
     {
       "key": "core",
-      "repo": "GBeurier/nirs4all-core",
-      "sibling": "nirs4all-core",
+      "repo": "GBeurier/nirs4all",
+      "sibling": "nirs4all",
+      "subdirectory": "core",
+      "historical_source": {
+        "repo": "GBeurier/nirs4all-core",
+        "sibling": "nirs4all-core",
+        "commits": [
+          "cbef8977ec7381e96d7611602783a308f6eaa94e",
+          "053704bd62b8d08f04dc6f61f744dee04e6a2387",
+          "d82bea70cbe5d66ac8ff46c5b66cc64c3b90498b",
+          "f298a90590a9ecaa4480df5fd8a1c81d18ca6b4c"
+        ]
+      },
       "aggregation_component": "core",
       "release_version_key": "python",
       "rust": {"exclude_paths": ["fuzz/"]},
@@ -107,7 +118,10 @@
         "projects": [{"path": "bindings/python", "distribution": "nirs4all-core"}]
       },
       "publishes": {"crates": ["nirs4all"], "pypi": ["nirs4all-core"], "npm": ["nirs4all"]},
-      "release": {"tags": ["v{version}"]},
+      "release": {
+        "tags_by_source": {"rust": "core-v{version}", "python": "core-python-v{version}", "npm": "npm-v{version}"},
+        "registry_versions": {"crates": "rust", "pypi": "python", "npm": "npm"}
+      },
       "gates": [
         {"id": "core-cargo-test", "tier": "fast", "needs": ["libn4m"], "env": {"CORE_F10_EXECUTION_SCRATCH": "{work}", "TMPDIR": "{work}"}, "note": "Core's attested-runtime tests need the Methods digest and an admitted execution scratch (docs/n4a_native_actions.md).", "cmd": ["cargo", "test", "--workspace"]},
         {"id": "core-python-wheel", "tier": "fast", "needs": ["env"], "cmd": ["{python}", "scripts/check_python_wheel.py", "{wheel:nirs4all-core}"]},
@@ -116,6 +130,7 @@
     },
     {
       "key": "sdk",
+      "rust": {"exclude_paths": ["core/", "r/"]},
       "repo": "GBeurier/nirs4all",
       "sibling": "nirs4all",
       "release_version_key": "python",

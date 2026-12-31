@@ -64,7 +64,7 @@ on:
         required: false
         default: ""
       core:
-        description: "nirs4all-core ref, 'published' or 'published:latest'"
+        description: "nirs4all ref for core/, 'published' or 'published:latest'"
         required: false
         default: ""
       sdk:

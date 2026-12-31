@@ -199,6 +199,15 @@ class Recipe:
     def sibling(self) -> str:
         return self.data["sibling"]
 
+    def for_commit(self, commit: str | None) -> Recipe:
+        """Route reviewed pre-consolidation commits to their original repository."""
+        historical = self.data.get("historical_source")
+        if not historical or commit not in historical["commits"]:
+            return self
+        data = dict(self.data, repo=historical["repo"], sibling=historical["sibling"], release={"tags": ["v{version}"]})
+        data.pop("subdirectory", None)
+        return Recipe(self.key, data, self.order)
+
     @property
     def python(self) -> dict[str, Any]:
         return self.data.get("python", {})
@@ -364,7 +373,9 @@ class SourceManager:
             link.symlink_to(ROOT, target_is_directory=True)
 
     def directory(self, recipe: Recipe) -> Path:
-        return self.build / "src" / recipe.sibling
+        # Core and SDK refs can differ. Keep both full trees, including R and root workflows.
+        name = recipe.sibling if not recipe.data.get("subdirectory") else f"{recipe.sibling}-{recipe.key}-source"
+        return self.build / "src" / name
 
     def default_source(self, recipe: Recipe) -> str:
         sibling = self.workspace / recipe.sibling
@@ -398,12 +409,13 @@ class SourceManager:
             git(mirror, "update-ref", f"refs/cohort/{commit}", commit)
         return mirror, commit
 
-    def _stamp_path(self, key: str) -> Path:
-        return self.build / "src" / f"{key}.stamp.json"
+    def _stamp_path(self, recipe: Recipe) -> Path:
+        name = self.directory(recipe).name if recipe.data.get("subdirectory") else recipe.key
+        return self.build / "src" / f"{name}.stamp.json"
 
-    def _sync(self, key: str, root: Path, desired: dict[str, tuple[str, str, Any]], reader) -> int:
+    def _sync(self, recipe: Recipe, root: Path, desired: dict[str, tuple[str, str, Any]], reader) -> int:
         """desired: path -> (identity, mode, handle). Write changed files, delete stale ones."""
-        stamp_path = self._stamp_path(key)
+        stamp_path = self._stamp_path(recipe)
         previous = read_json(stamp_path)["files"] if stamp_path.exists() else {}
         root.mkdir(parents=True, exist_ok=True)
         to_write = [p for p, (ident, mode, _) in desired.items()
@@ -429,6 +441,18 @@ class SourceManager:
             target.chmod(0o755 if mode == "100755" else 0o644)
         write_json(stamp_path, {"files": {p: [ident, mode] for p, (ident, mode, _) in desired.items()}})
         return len(to_write)
+
+    def member_snapshot(self, recipe: Recipe, snapshot: Snapshot) -> Snapshot:
+        subdir = recipe.data.get("subdirectory")
+        if subdir:
+            snapshot.root /= subdir
+            snapshot.files = {p[len(subdir) + 1:]: obj for p, obj in snapshot.files.items() if p.startswith(subdir + "/")}
+            if not snapshot.files:
+                raise CohortError(f"{recipe.key}: {recipe.repo} has no sources under {subdir}/ at {snapshot.commit}")
+            if snapshot.kind == "path":
+                snapshot.source = str(Path(snapshot.source) / subdir)
+            snapshot.notes.append(f"member root: {recipe.repo}/{subdir}")
+        return snapshot
 
     def snapshot_commit(self, recipe: Recipe, spec: MemberSpec, ref: str) -> Snapshot:
         repo, commit = self.resolve_commit(recipe, spec, ref)
@@ -458,19 +482,20 @@ class SourceManager:
                 pos = header_end + 1 + size + 1
             return bodies
 
-        changed = self._sync(recipe.key, self.directory(recipe), desired, reader)
+        changed = self._sync(recipe, self.directory(recipe), desired, reader)
         tree = git(repo, "rev-parse", f"{commit}^{{tree}}")
         branch = None if COMMIT_RE.fullmatch(ref) else ref
-        return Snapshot(recipe.key, "commit", self.directory(recipe), commit, branch, False,
+        snapshot = Snapshot(recipe.key, "commit", self.directory(recipe), commit, branch, False,
                         digest=f"tree:{tree}", files={p: v[0] for p, v in desired.items()},
                         source=str(spec.source or self.default_source(recipe)), changed=changed, notes=notes, repo=repo)
+        return self.member_snapshot(recipe, snapshot)
 
     def snapshot_path(self, recipe: Recipe, spec: MemberSpec) -> Snapshot:
         tree_root = Path(spec.ref[5:])
         if not (tree_root / ".git").exists():
             raise CohortError(f"{recipe.key}: {tree_root} is not a git working tree")
         names = run(["git", "-C", str(tree_root), "ls-files", "-z", "-co", "--exclude-standard"]).stdout
-        stamp_path = self._stamp_path(recipe.key)
+        stamp_path = self._stamp_path(recipe)
         previous = read_json(stamp_path).get("stat", {}) if stamp_path.exists() else {}
         desired: dict[str, tuple[str, str, Any]] = {}
         stats: dict[str, list[Any]] = {}
@@ -496,7 +521,7 @@ class SourceManager:
         def reader(paths: list[Path]) -> list[bytes]:
             return [os.readlink(p).encode() if p.is_symlink() else p.read_bytes() for p in paths]
 
-        changed = self._sync(recipe.key, self.directory(recipe), desired, reader)
+        changed = self._sync(recipe, self.directory(recipe), desired, reader)
         stamp = read_json(stamp_path)
         stamp["stat"] = stats
         write_json(stamp_path, stamp)
@@ -504,8 +529,9 @@ class SourceManager:
         dirty = bool(git(tree_root, "status", "--porcelain"))
         branch = git(tree_root, "branch", "--show-current") or None
         digest = "files:" + digest_of(sorted((p, v[0]) for p, v in desired.items()))
-        return Snapshot(recipe.key, "path", self.directory(recipe), head, branch, dirty, digest,
+        snapshot = Snapshot(recipe.key, "path", self.directory(recipe), head, branch, dirty, digest,
                         {p: v[0] for p, v in desired.items()}, str(tree_root), changed)
+        return self.member_snapshot(recipe, snapshot)
 
 
 # ------------------------------------------------------------------- rust analysis
@@ -690,7 +716,7 @@ class Cohort:
             keys.append("methods")  # the published release's source, for the native library only
         for key in keys:
             spec = self.manifest["members"][key]
-            recipe = self.recipes[key]
+            recipe = self.recipes[key].for_commit(spec.expected_commit or spec.ref)
             ref = spec.ref
             if spec.published:
                 ref = spec.native_ref or self.default_methods_runtime_ref() or ""
@@ -1512,7 +1538,8 @@ def release_plan(args: argparse.Namespace) -> int:
     order = sorted((k for k, m in report["members"].items() if not m["published"]), key=lambda k: recipes[k].order)
     released_versions: dict[str, str] = {}
     for key in order:
-        member, recipe = report["members"][key], recipes[key]
+        member = report["members"][key]
+        recipe = recipes[key].for_commit(member.get("commit"))
         release = recipe.data.get("release", {})
         item: dict[str, Any] = {"member": key, "repo": recipe.repo, "commit": member.get("commit"), "blockers": [], "steps": []}
         plan.append(item)
@@ -1529,16 +1556,24 @@ def release_plan(args: argparse.Namespace) -> int:
         if isinstance(version, dict):
             version = version.get("project_version")
         distinct = {v if not isinstance(v, dict) else v.get("project_version") for v in sources.values() if v}
-        if len(distinct) > 1 and key not in ("methods",):
+        if len(distinct) > 1 and key != "methods" and not release.get("tags_by_source"):
             item["blockers"].append(f"version sources disagree: {sources}")
         item["version"] = version
         item["tags"] = [t.format(version=version) for t in release.get("tags", [])]
+        for channel, tag in release.get("tags_by_source", {}).items():
+            if not sources.get(channel):
+                item["blockers"].append(f"missing {channel} version")
+            else:
+                item["tags"].append(tag.format(version=sources[channel]))
         publishes = recipe.data.get("publishes", {})
         crate_versions = versions.get("crates", {})
         registry = []
         for kind in ("crates", "pypi", "npm"):
             for name in publishes.get(kind, []):
-                v = crate_versions.get(name, version) if kind == "crates" else version
+                channel = release.get("registry_versions", {}).get(kind)
+                v = sources.get(channel) if channel else (crate_versions.get(name, version) if kind == "crates" else version)
+                if channel and not v:
+                    continue
                 state = registry_has(kind, name, v) if not args.offline else None
                 registry.append({"registry": kind, "name": name, "version": v, "published": state})
                 if state:
@@ -1634,8 +1669,8 @@ def execute_plan(plan: dict[str, Any], recipes: dict[str, Recipe], args: argpars
     for item in plan["plan"]:
         if item.get("excluded"):
             continue
-        recipe = recipes[item["member"]]
         commit = item["commit"]
+        recipe = recipes[item["member"]].for_commit(commit)
         for tag in item["tags"]:
             remote = run(["gh", "api", f"repos/{recipe.repo}/git/ref/tags/{tag}", "-q", ".object.sha"], check=False)
             if remote.returncode == 0:

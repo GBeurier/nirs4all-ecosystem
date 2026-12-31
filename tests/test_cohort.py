@@ -559,3 +559,55 @@ def test_existing_lock_switches_only_mismatched_cohort_packages(tmp_path: Path, 
     instance.select_cohort_versions(lock)
     assert calls == [(["cargo", "update", "-p", "nirs4all-io@0.3.6", "--precise", "0.3.8"], tmp_path)]
     assert lock.read_text().endswith(outside)
+
+
+def test_unified_source_snapshots_keep_independent_refs_and_one_crate_owner(tmp_path: Path) -> None:
+    recipes, _ = cohort.load_recipes(cohort.DEFAULT_MEMBERS)
+    manager = cohort.SourceManager(tmp_path / "build", tmp_path)
+    repo = tmp_path / "nirs4all"
+    first = _repo(repo, {
+        "core/Cargo.toml": '[package]\nname = "nirs4all"\nversion = "0.11.2"\n',
+        "r/DESCRIPTION": "Version: 0.12.0",
+        "pyproject.toml": "first",
+        ".github/workflows/core-ci.yml": "name: Core CI",
+    })
+    second = _repo(repo, {"pyproject.toml": "second", "r/DESCRIPTION": "Version: 0.12.1"})
+    core = manager.snapshot_commit(recipes["core"], cohort.MemberSpec("core", first), first)
+    sdk = manager.snapshot_commit(recipes["sdk"], cohort.MemberSpec("sdk", second), second)
+    assert core.root.name == "core"
+    assert (core.root.parent / ".github/workflows/core-ci.yml").is_file()
+    assert (core.root.parent / "r/DESCRIPTION").read_text() == "Version: 0.12.0"
+    assert (sdk.root / "r/DESCRIPTION").read_text() == "Version: 0.12.1"
+    assert core.original_text("Cargo.toml") == (core.root / "Cargo.toml").read_text()
+    assert set(cohort.discover_crates(core, recipes["core"].rust_excludes)) == {"nirs4all"}
+    assert cohort.discover_crates(sdk, recipes["sdk"].rust_excludes) == {}
+    (repo / "core/Cargo.toml").write_text("dirty")
+    local = manager.snapshot_path(recipes["core"], cohort.MemberSpec("core", f"path:{repo}"))
+    assert local.dirty and local.original_text("Cargo.toml") == "dirty"
+
+
+def test_core_member_selects_only_reviewed_historical_sources(tmp_path: Path) -> None:
+    recipes, _ = cohort.load_recipes(cohort.DEFAULT_MEMBERS)
+    recipe = recipes["core"]
+    assert recipe.repo == "GBeurier/nirs4all"
+    for name in ("acceptance-20261118", "hosted-check", "friday-tagged"):
+        manifest = cohort.load_manifest(cohort.DEFAULT_MEMBERS.parent / f"{name}.n4a.json", [], recipes)
+        spec = manifest["members"]["core"]
+        old = recipe.for_commit(spec.expected_commit or spec.ref)
+        assert old.repo == "GBeurier/nirs4all-core"
+        assert "subdirectory" not in old.data
+    repo = tmp_path / "nirs4all"
+    head = _repo(repo, {"pyproject.toml": "sdk only"})
+    manager = cohort.SourceManager(tmp_path / "build", tmp_path)
+    with pytest.raises(cohort.CohortError, match="no sources under core/"):
+        manager.snapshot_commit(recipe, cohort.MemberSpec("core", head), head)
+
+
+def test_release_plan_uses_independent_core_registry_versions(tmp_path: Path) -> None:
+    report = _report(members={"core": {"published": False, "commit": "1" * 40,
+                                       "versions": {"sources": {"rust": "0.11.2", "python": "0.11.3", "npm": "0.11.4"}}}})
+    assert cohort.release_plan(_plan_args(tmp_path, report)) == 2  # no local commit
+    item, = json.loads((tmp_path / "plan.json").read_text())["plan"]
+    assert item["repo"] == "GBeurier/nirs4all"
+    assert item["tags"] == ["core-v0.11.2", "core-python-v0.11.3", "npm-v0.11.4"]
+    assert {v["registry"]: v["version"] for v in item["registry"]} == {"crates": "0.11.2", "pypi": "0.11.3", "npm": "0.11.4"}
