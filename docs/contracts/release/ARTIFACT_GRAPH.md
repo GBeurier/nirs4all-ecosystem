@@ -35,7 +35,7 @@ Candidate builds wait for their candidate material inputs. Qualification separat
 | Core CLI or Methods Octave interface | Requalify the Octave source ZIP with the new runtime. The ZIP packages the Core fixture and client code. Upstream native kernels are supplied separately. |
 | Deposited Papers content | Reassemble the document site. Select `papers.document-site` for this change. Deposited source, data and reproductions retain their own provenance. |
 
-Two gates cover the multimodal clients. Select `core.installed-workflows-check` for the shared installed clients, including Node and Octave. Select `sdk.mixed-process-check` for the Python and R launchers in the shared conformance suite. From the Core checkout, run `HOSTS="python r" bash conformance/run_all.sh "$(mktemp -d)"` with the SDK and R sources beside Core and the matching native CLIs installed. Run the corresponding owner's checks with required profiles enabled. A plan records which inputs to test and supplies no evidence of execution.
+Two gates cover the multimodal clients. Select `core.installed-workflows-check` for the shared installed clients, including Node and Octave. Select `sdk.mixed-process-check` for the Python and R launchers in the shared conformance suite. From `nirs4all/core/`, run `HOSTS="python r" bash conformance/run_all.sh "$(mktemp -d)"` with the matching native CLIs installed. Run the corresponding owner's checks with required profiles enabled. A plan records which inputs to test and supplies no evidence of execution.
 
 ## Rollout
 

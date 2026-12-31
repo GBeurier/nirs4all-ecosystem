@@ -167,3 +167,15 @@ def test_native_candidate_keeps_browser_series_locked(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="unrelated dependency resolution changed"):
         run(producer, consumer, ["Cargo.toml"], "app", ["scientific"], "native")
     assert len(tests) == 1
+
+
+def test_unified_checkout_routes_each_package_to_its_artifacts():
+    for path, artifact in (
+        ("core/bindings/rust/nirs4all/src/lib.rs", "core.rust-crate"),
+        ("core/bindings/python/src/nirs4all_core/__init__.py", "core.python-wheel"),
+        ("core/bindings/wasm/src/index.js", "core.npm"),
+        ("core/bindings/matlab/+nirs4all/predict.m", "core.matlab-octave"),
+        ("nirs4all/__init__.py", "sdk.python-wheel"),
+        ("r/R/predict.R", "r.source-package"),
+    ):
+        assert classify(ARTIFACTS, RULES, "nirs4all", [path]) == ({artifact}, "paths")

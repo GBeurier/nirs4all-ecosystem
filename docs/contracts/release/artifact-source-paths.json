@@ -32,15 +32,30 @@
       "access.python-wheel"
     ]
   },
-  "nirs4all-core": {
-    "bindings/python-native/src/": [
+  "nirs4all": {
+    "core/bindings/matlab/": [
+      "core.matlab-octave"
+    ],
+    "core/bindings/python-native/src/": [
       "core.python-wheel"
     ],
-    "bindings/rust/nirs4all/src/": [
+    "core/bindings/python/src/": [
+      "core.python-wheel"
+    ],
+    "core/bindings/rust/nirs4all/src/": [
       "core.rust-crate"
     ],
-    "bindings/wasm-native/src/": [
+    "core/bindings/wasm-native/src/": [
       "core.native-wasm"
+    ],
+    "core/bindings/wasm/src/": [
+      "core.npm"
+    ],
+    "nirs4all/": [
+      "sdk.python-wheel"
+    ],
+    "r/": [
+      "r.source-package"
     ]
   },
   "nirs4all-datasets": {

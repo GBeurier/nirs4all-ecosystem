@@ -79,7 +79,7 @@
   "current_recipe": {
     "manifest": "docs/contracts/e2e/cross-language-scenarios.n4a.json",
     "manifest_schema_version": "n4a.cross-language-e2e/v1",
-    "manifest_sha256": "bf31fa1948ef2750390c3e3135cb23ae3dda521e8efff40af0de95437ac54138"
+    "manifest_sha256": "6c248261010c2f580bbcabb8ba0622a7590746bbb71e9b0c8f120646e73c9126"
   },
   "evidence": {
     "artifact_count": 64,

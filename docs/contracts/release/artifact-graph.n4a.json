@@ -3,12 +3,11 @@
   "reviewed_sources": {
     "dag-ml": "707138fbca1a99f82ba74a10af4c21f22b3d2a3f",
     "dag-ml-data": "105127a8ba26187f06ad18c34ce9daa5bf0c3843",
-    "nirs4all": "c2a3b567f10806baa32ce0227be9aaeb8f66a046",
+    "nirs4all": "db4613e55f23a416a3da826e538033e89f4303fb",
     "nirs4all-aom": "2c513f88bd8d6daf13ce9bf85a0ec72bdcdbec9b",
     "nirs4all-benchmarks": "b10fb71bda0d4d3208830d6cca55d9ce3e8fa888",
     "nirs4all-cluster": "5bfe8c110804c97049a97cd2971f55defa4f0b00",
     "nirs4all-cockpit": "a869304b31bd27361167405cf2294a1495430a09",
-    "nirs4all-core": "f298a90590a9ecaa4480df5fd8a1c81d18ca6b4c",
     "nirs4all-datasets": "486b7b19d4069cd7fc6fe3eb107ceee89ff45464",
     "nirs4all-device": "dc6d893f93007c1f18e1a6c307dc912471d10b00",
     "nirs4all-domains": "5d4fd08af7a9c035c9f4c21d17f18651504e952a",
@@ -21,7 +20,6 @@
     "nirs4all-preflight": "24533b4c405d4cfdfa3f22aa601295af66426360",
     "nirs4all-providers": "3b65c0c91edc5477d020b5ca7f2e3af762254e78",
     "nirs4all-quality": "6f41dfb9704ffe957819700b99752a0842d5a568",
-    "nirs4all-r": "57385c90267c8f7af73c58bb45de023f537e540f",
     "nirs4all-recipes": "03d9ef07bf4b8f4470e5905d18cf6e95464047dd",
     "nirs4all-server": "bf3945a4932df6af1881fb5aa85a12601d1aae07",
     "nirs4all-studio": "21274d093efc947024d8905b6044b8bebc270028",
@@ -72,45 +70,45 @@
       "inputs": {"core.npm": "observe", "core.python-wheel": "observe", "dag.python-wheel": "observe", "datasets.python-wheel": "observe", "device.android-debug": "observe", "device.site": "observe", "dmd.python-wheel": "observe", "domains.site": "observe", "formats.python-wheel": "observe", "io.python-wheel": "observe", "methods.python-wheels": "observe", "papers.document-site": "observe", "papers.python-wheel": "observe", "preflight.site": "observe", "quali.site": "observe", "r.source-package": "observe", "sdk.python-wheel": "observe", "studio.docker-image": "observe", "studio.linux-installer": "observe", "studio.macos-installer": "observe", "studio.windows-installer": "observe", "web.site": "observe"}
     },
     "core.archive-cli": {
-      "repository": "nirs4all-core",
+      "repository": "nirs4all",
       "action": "build",
-      "evidence": ["bindings/rust/nirs4all/Cargo.toml"],
+      "evidence": ["core/bindings/rust/nirs4all/Cargo.toml"],
       "inputs": {"core.rust-crate": "compile", "dag.rust-crates": "compile", "dmd.rust-crates": "compile", "formats.rust-crate": "compile", "io.core-crate": "compile", "io.dag-adapter-crate": "compile", "io.facade-crate": "compile", "methods.rust-crate": "compile"}
     },
     "core.installed-workflows-check": {
-      "repository": "nirs4all-core",
+      "repository": "nirs4all",
       "action": "qualify",
-      "evidence": ["tests/parity/workflows/installed.sh", ".github/workflows/installed-parity.yml"],
+      "evidence": ["core/tests/parity/workflows/installed.sh", ".github/workflows/core-installed-parity.yml"],
       "inputs": {"core.archive-cli": "runtime", "core.matlab-octave": "runtime", "core.npm": "runtime", "dag.native-cli": "runtime", "methods.matlab-octave": "runtime", "r.source-package": "runtime", "sdk.python-wheel": "runtime"}
     },
     "core.matlab-octave": {
-      "repository": "nirs4all-core",
+      "repository": "nirs4all",
       "action": "assemble",
-      "evidence": [".github/workflows/release-matlab.yml", "scripts/build-matlab-package.sh", "bindings/matlab/README.md", "bindings/matlab/+nirs4all/predict.m"],
+      "evidence": [".github/workflows/release-matlab.yml", "core/scripts/build-matlab-package.sh", "core/bindings/matlab/README.md", "core/bindings/matlab/+nirs4all/predict.m"],
       "inputs": {"core.archive-cli": "runtime", "core.rust-crate": "bundle", "dag.native-cli": "runtime", "methods.matlab-octave": "runtime"}
     },
     "core.native-wasm": {
-      "repository": "nirs4all-core",
+      "repository": "nirs4all",
       "action": "build",
-      "evidence": ["bindings/wasm-native/Cargo.toml"],
+      "evidence": ["core/bindings/wasm-native/Cargo.toml"],
       "inputs": {"core.rust-crate": "compile", "dag.rust-crates": "compile", "dmd.rust-crates": "compile", "io.core-crate": "compile", "io.dag-adapter-crate": "compile"}
     },
     "core.npm": {
-      "repository": "nirs4all-core",
+      "repository": "nirs4all",
       "action": "assemble",
-      "evidence": ["bindings/wasm/package.json", ".github/workflows/release-npm.yml"],
+      "evidence": ["core/bindings/wasm/package.json", ".github/workflows/release-npm.yml"],
       "inputs": {"core.native-wasm": "bundle", "dag.wasm": "runtime", "datasets.wasm": "runtime", "dmd.wasm": "runtime", "formats.wasm": "runtime", "io.node-wasm": "runtime", "methods.wasm": "runtime"}
     },
     "core.python-wheel": {
-      "repository": "nirs4all-core",
+      "repository": "nirs4all",
       "action": "build",
-      "evidence": ["bindings/python-native/Cargo.toml", "bindings/rust/nirs4all/Cargo.toml", ".github/workflows/release-python.yml"],
+      "evidence": ["core/bindings/python-native/Cargo.toml", "core/bindings/rust/nirs4all/Cargo.toml", ".github/workflows/release-python.yml"],
       "inputs": {"core.rust-crate": "compile", "dag.rust-crates": "compile", "dmd.rust-crates": "compile", "formats.rust-crate": "compile", "io.core-crate": "compile", "io.dag-adapter-crate": "compile", "io.facade-crate": "compile", "methods.python-wheels": "runtime", "methods.rust-crate": "compile"}
     },
     "core.rust-crate": {
-      "repository": "nirs4all-core",
+      "repository": "nirs4all",
       "action": "prepare",
-      "evidence": ["bindings/rust/nirs4all/Cargo.toml", ".github/workflows/release-crates.yml"],
+      "evidence": ["core/bindings/rust/nirs4all/Cargo.toml", ".github/workflows/release-crates.yml"],
       "inputs": {}
     },
     "dag.native-cli": {
@@ -474,9 +472,9 @@
       "inputs": {"core.npm": "bundle", "dag.wasm": "bundle", "datasets.wasm": "bundle", "dmd.wasm": "bundle", "formats.wasm": "bundle", "io.browser": "bundle", "methods.wasm": "bundle", "server.browser-client": "bundle", "ui.npm": "bundle"}
     },
     "r.source-package": {
-      "repository": "nirs4all-r",
+      "repository": "nirs4all",
       "action": "build",
-      "evidence": ["DESCRIPTION"],
+      "evidence": ["r/DESCRIPTION"],
       "inputs": {"core.archive-cli": "runtime", "core.python-wheel": "runtime", "dag.native-cli": "runtime", "dag.r-package": "runtime", "datasets.r-package": "runtime", "dmd.r-package": "runtime", "formats.r-package": "runtime", "io.r-package": "runtime", "methods.r-package": "runtime", "sdk.python-wheel": "runtime"}
     },
     "repository.python-wheel": {

@@ -17,8 +17,10 @@ checked case and expected refusal by client. The
 The [SDK manifest](docs/contracts/release/cohort/sdk-1.11.0.n4a.json)
 selects the Linux CPU packages for the [candidate checks](docs/CANDIDATE_COHORT.md).
 The [artifact graph](docs/contracts/release/ARTIFACT_GRAPH.md) tracks the
-input revisions of the other products. Each link below identifies the
-source selected by the parent repository.
+input revisions of the other products. The links below preserve the original
+release sources. The current [nirs4all submodule](nirs4all) contains the
+Python SDK at its root, Core in `core/` and R in `r/`. Each package keeps
+its own release channel.
 
 | Project | Version | Source |
 | --- | --- | --- |
@@ -171,13 +173,11 @@ hosted workflows package and verify deliveries, with short platform UI checks.
 | `dag-ml-data` | `main` | public |
 | `nirs4all-benchmarks` | `main` | public |
 | `nirs4all-recipes` | `main` | public |
-| `nirs4all` | `main` | public |
+| `nirs4all` | `main` | public Python SDK, portable Core and R package |
 | `nirs4all-studio` | `main` | public |
 | `nirs4all-web` | `main` | public client-side-only browser/WASM app |
 | `nirs4all-quality` | `main` | public client-side-only NIRS lab quality app |
 | `nirs4all-device` | `main` | public phone/tablet spectrometer workbench |
-| `nirs4all-core` | `main` | public portable aggregate owner |
-| `nirs4all-r` | `main` | public independent R product |
 | `nirs4all-providers` | `main` | public provider/client contracts and Python client |
 | `nirs4all-ui` | `main` | public shared Studio/Web React components |
 | `nirs4all-cockpit` | `main` | public release/status cockpit |
@@ -199,7 +199,7 @@ hosted workflows package and verify deliveries, with short platform UI checks.
 
 ## Release topology notes
 
-- Core is the portable aggregate owner; end-user R lives in `nirs4all-r`.
+- Core owns the portable aggregate in `nirs4all/core`. The R host lives in `nirs4all/r`.
 - The active aggregation lock is narrower than the product matrix. CI materializes
   its exact commits and validates the manifest/lock, surface matrix and evidence-bound
   native ledger. Parent source gitlinks do not replace that selected-member gate.
@@ -219,7 +219,7 @@ hosted workflows package and verify deliveries, with short platform UI checks.
 - `nirs4all-ui` is a shared React component and pure TypeScript view-model package consumed by product surfaces such as Studio/Web. It is accounted for as a public release surface outside the aggregation lock, not as a backend, parser, persistence, ML, or parity-proof surface.
 - `nirs4all-providers` is a separately published Python client (`GBeurier/nirs4all-providers`), but the canonical provider surface for core/R/WASM/native consumers remains the neutral contracts under `docs/contracts/providers/`.
 - `nirs4all-org` and `nirs4all-cockpit` are publication surfaces outside the aggregation lock. They should be accounted for as public release surfaces, not as aggregate-core lock members.
-- Required scientific checks report actual failures and skips. R product qualification follows `nirs4all-r` and its declared native prerequisites; a missing R runtime is not green evidence. Package and source accounting do not qualify an operation.
+- Required scientific checks report actual failures and skips. R product qualification follows `nirs4all/r` and its declared native prerequisites; a missing R runtime is not green evidence. Package and source accounting do not qualify an operation.
 
 ## Cloner
 

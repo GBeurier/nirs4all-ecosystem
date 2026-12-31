@@ -26,10 +26,6 @@
 	path = nirs4all-cockpit
 	url = https://github.com/GBeurier/nirs4all-cockpit.git
 	branch = main
-[submodule "nirs4all-core"]
-	path = nirs4all-core
-	url = https://github.com/GBeurier/nirs4all-core.git
-	branch = main
 [submodule "nirs4all-datasets"]
 	path = nirs4all-datasets
 	url = https://github.com/GBeurier/nirs4all-datasets.git
@@ -81,10 +77,6 @@
 [submodule "nirs4all-device"]
 	path = nirs4all-device
 	url = https://github.com/GBeurier/nirs4all-device.git
-	branch = main
-[submodule "nirs4all-r"]
-	path = nirs4all-r
-	url = https://github.com/GBeurier/nirs4all-r.git
 	branch = main
 [submodule "nirs4all-preflight"]
 	path = nirs4all-preflight

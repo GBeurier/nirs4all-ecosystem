@@ -1130,6 +1130,11 @@ def test_cross_language_e2e_declared_languages_are_backed_by_runtime_evidence() 
             assert any(fragment in text for fragment in fragments), f"{scenario['id']}: {language}"
 
 
+def _workspace_owner(relative: str) -> str:
+    """Map the unified Core subtree to its distinct owner in V1 scenario records."""
+    return "nirs4all-core" if relative.startswith("nirs4all/core/") else relative.split("/", 1)[0]
+
+
 def test_cross_language_e2e_step_repos_and_path_gates_stay_on_declared_public_surfaces() -> None:
     e2e = _load_e2e_module()
     manifest = e2e.validate_scenarios(MANIFEST)
@@ -1142,7 +1147,10 @@ def test_cross_language_e2e_step_repos_and_path_gates_stay_on_declared_public_su
             assert step_repo in repos, step_id
 
             command = " ".join(step["command"])
-            assert f"cd {{workspace_root}}/{step_repo}" in command, step_id
+            checkout = step_repo
+            if step_repo == "nirs4all-core" and step["id"] != "core-matlab-octave-release-gate":
+                checkout = "nirs4all/core"
+            assert f"cd {{workspace_root}}/{checkout}" in command, step_id
 
             for raw_path in step.get("requires_paths", []):
                 if any(fragment in raw_path for fragment in ALLOWED_PUBLIC_CHECKOUT_DATA_BLOCKERS):
@@ -1163,7 +1171,7 @@ def test_cross_language_e2e_step_repos_and_path_gates_stay_on_declared_public_su
                         assert gated_root in ALLOWED_ORCHESTRATION_PATH_ROOTS, f"{step_id}: {raw_path}"
                     continue
                 assert raw_path.startswith("{workspace_root}/"), f"{step_id}: {raw_path}"
-                gated_repo = raw_path.removeprefix("{workspace_root}/").split("/", 1)[0]
+                gated_repo = _workspace_owner(raw_path.removeprefix("{workspace_root}/"))
                 if gated_repo in ALLOWED_ORCHESTRATION_PATH_ROOTS:
                     continue
                 assert gated_repo in repos, f"{step_id}: {raw_path}"
@@ -3578,7 +3586,7 @@ def test_cross_language_e2e_required_paths_stay_in_declared_repos_or_allowlisted
                 if not raw_path.startswith(prefix):
                     continue
                 relative = raw_path[len(prefix) :]
-                top_level = relative.split("/", 1)[0]
+                top_level = _workspace_owner(relative)
                 if top_level in declared_repos:
                     continue
                 if top_level in ALLOWED_ORCHESTRATION_PATH_ROOTS:
@@ -3651,7 +3659,10 @@ def test_cross_language_contract_workflow_preserves_declared_repositories() -> N
     assert "coverage-debt.md" in workflow
     assert "actions/upload-artifact@v7" in workflow
     assert "n4a-e2e-contract-plan-" in workflow
-    for repo in sorted(declared_repos):
+    # The V1 contracts retain Core as a distinct owner of historical evidence.
+    checkout_names = {"nirs4all-core": "nirs4all"}
+    for owner in sorted(declared_repos):
+        repo = checkout_names.get(owner, owner)
         assert f"path = {repo}" in gitmodules
         assert f"url = https://github.com/GBeurier/{repo}.git" in gitmodules
     assert "nirs4all-drafts" not in workflow
