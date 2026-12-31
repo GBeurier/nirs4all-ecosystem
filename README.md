@@ -36,6 +36,7 @@ source selected by the parent repository.
 | UI | 0.4.1 | [`314ae0ce`](https://github.com/GBeurier/nirs4all-ui/commit/314ae0cea89217835be95562255640b78acb97a5) |
 | Web | 0.8.0 | [`0e027e95`](https://github.com/GBeurier/nirs4all-web/commit/0e027e955f3c3fa32dcebff13b8a1fa39ef431be) |
 | Preflight | 0.4.0 | [`24533b4c`](https://github.com/GBeurier/nirs4all-preflight/commit/24533b4c405d4cfdfa3f22aa601295af66426360) |
+| Domains | 0.3.0 (native source prerelease) | [`5d4fd08a`](https://github.com/dcornet/nirs4all-domains/commit/5d4fd08af7a9c035c9f4c21d17f18651504e952a) |
 | Quali | 0.3.0 | [`6f41dfb9`](https://github.com/GBeurier/nirs4all-quality/commit/6f41dfb9704ffe957819700b99752a0842d5a568) |
 | Device | 0.3.0 | [`dc6d893f`](https://github.com/GBeurier/nirs4all-device/commit/dc6d893f93007c1f18e1a6c307dc912471d10b00) |
 | Arena | 0.2.0 | [`b10fb71b`](https://github.com/GBeurier/nirs4all-benchmarks/commit/b10fb71bda0d4d3208830d6cca55d9ce3e8fa888) |
@@ -46,6 +47,12 @@ checked 319 scenarios on Python, R, Octave, Node and Rust. Installed-package
 checks and product deployments have their own scope. [Web](https://web.nirs4all.org/)
 0.8.0 bundles Core 0.11.0 and UI 0.4.1. Python SDK 1.11.0 requires Core
 0.11.1 or later in the 0.11 series. Studio retains its independent release cycle.
+
+The [Domains native profile](https://github.com/dcornet/nirs4all-domains/blob/5d4fd08af7a9c035c9f4c21d17f18651504e952a/docs/INTEGRATION.md)
+uses Core 0.11.1 for new fits and Preflight 0.4 for native qualification.
+Its F4.3 browser and browser reference programs retain Preflight 0.3 and
+Methods 1.5.1. Strict numerical parity remains unqualified with the same
+seven mismatches on Linux and four on Windows as in Domains 0.2.0.
 
 The November [aggregation manifest](docs/contracts/release/aggregation-manifest.n4a.json),
 [generated lock](docs/contracts/release/aggregation-lock.n4a.lock.json),
